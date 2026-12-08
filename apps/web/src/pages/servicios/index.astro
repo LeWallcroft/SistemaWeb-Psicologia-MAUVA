@@ -1,0 +1,143 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContactNote from '../../components/ContactNote.astro';
+import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
+import { pageMeta, serviceGroups, siteContent } from '../../content/site';
+import '../../styles/services.css';
+
+const categoryLabels: Record<string, string> = {
+  acompanamiento: 'Acompañamiento',
+  empresariales: 'Empresas',
+  especializados: 'Apoyo educativo',
+};
+
+const serviceImages: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  'acompanamiento/individual': {
+    src: '/images/directorio-acompanamiento.webp',
+    alt: 'Dos personas sentadas frente a frente durante una conversación, en una fotografía ilustrativa.',
+    width: 1100,
+    height: 733,
+  },
+  'acompanamiento/ninez-y-adolescencia': {
+    src: '/images/ninez-servicio-nuevo.webp',
+    alt: 'Una persona muestra a una niña dos tarjetas con expresiones faciales.',
+    width: 1100,
+    height: 733,
+  },
+  'empresariales/consultoria-nom-035': {
+    src: '/images/nom-servicio-nuevo.webp',
+    alt: 'Tres personas revisan documentos en una mesa de trabajo.',
+    width: 1100,
+    height: 733,
+  },
+  'empresariales/talleres-desarrollo-equipos': {
+    src: '/images/directorio-empresas.webp',
+    alt: 'Un equipo conversa alrededor de una mesa de trabajo.',
+    width: 1100,
+    height: 825,
+  },
+  'especializados/platicas-gratuitas-escuelas': {
+    src: '/images/directorio-educacion-nuevo.webp',
+    alt: 'Un grupo de estudiantes comparte materiales en un aula.',
+    width: 1100,
+    height: 733,
+  },
+  'especializados/clases-de-apoyo': {
+    src: '/images/clases-servicio.webp',
+    alt: 'Una niña escribe con libros y cuadernos abiertos sobre la mesa.',
+    width: 1100,
+    height: 733,
+  },
+};
+
+const categories = serviceGroups.map((group) => {
+  const id = group.services[0].slug.split('/')[0];
+  return { ...group, id, label: categoryLabels[id] };
+});
+const schoolTopics = [
+  'Ansiedad y manejo emocional',
+  'Autoestima',
+  'Bullying y convivencia escolar',
+  'Educación emocional',
+  'Habilidades sociales',
+  'TDAH',
+  'TEA y neurodiversidad',
+  'Dificultades de aprendizaje',
+  'Duelo',
+  'Salud mental en adolescentes',
+];
+---
+
+<SiteLayout title={pageMeta.services.title} description={pageMeta.services.description}>
+  <section class="service-catalog-hero" aria-labelledby="services-heading">
+    <div class="container service-catalog-intro">
+      <div>
+        <h1 id="services-heading">Servicios</h1>
+        <p>Acompañamiento psicológico, bienestar en el trabajo y apoyo educativo.</p>
+      </div>
+      <nav class="service-catalog-nav" aria-label="Categorías de servicios">
+        <ul role="list">
+          {categories.map(({ id, label }) => (
+            <li><a href={`#${id}`}>{label} <span aria-hidden="true">↓</span></a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="container service-catalog">
+    {categories.map(({ id, title, description, services }) => (
+      <section id={id} class="service-catalog-category" aria-labelledby={`${id}-heading`}>
+        <div class="service-catalog-category-intro">
+          <h2 id={`${id}-heading`}>{title}</h2>
+          <p>{description}</p>
+        </div>
+        <ul class="service-catalog-offerings" role="list">
+          {services.map((service) => {
+            const photo = serviceImages[service.slug];
+
+            return (
+              <li class="service-catalog-card">
+                <img class="service-catalog-card-photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={id === 'acompanamiento' ? 'eager' : 'lazy'} decoding="async" />
+                <div class="service-catalog-card-body">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  {service.slug === 'acompanamiento/ninez-y-adolescencia' && (
+                    <p>Consulta la disponibilidad y cómo pueden participar los familiares.</p>
+                  )}
+                  {service.slug === 'especializados/platicas-gratuitas-escuelas' && (
+                    <>
+                      <p>Duran aproximadamente de 35 a 45 minutos. Podemos coordinar el tema y la fecha con tu escuela.</p>
+                      <details class="service-catalog-topics">
+                        <summary>Ver temas de las pláticas</summary>
+                        <ul>{schoolTopics.map((topic) => <li>{topic}</li>)}</ul>
+                      </details>
+                    </>
+                  )}
+                  {service.slug === 'especializados/clases-de-apoyo' && (
+                    <p>El material informativo menciona ciencias naturales, matemáticas, actividades creativas y lectoescritura para kínder y primaria. Consulta el alcance y la disponibilidad.</p>
+                  )}
+                  <div class="service-catalog-actions">
+                    {id === 'empresariales' ? (
+                      <>
+                        <a class="button button-small" href={`/servicios/${service.slug}/`} aria-label={`Ver detalle de ${service.title}`}>Ver detalle <span aria-hidden="true">→</span></a>
+                        <button class="button button-small button-outline js-open-contact" type="button" data-service={service.title} aria-label={`Contactar por ${service.title}`}>Contactar</button>
+                      </>
+                    ) : service.contact === 'email' ? (
+                      <p>Contacto por correo pendiente de habilitación.</p>
+                    ) : (
+                      <a class="button button-small button-outline" href={siteContent.contact.whatsapp} aria-label={`Consultar por WhatsApp sobre ${service.title}`}>Consultar por WhatsApp</a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <ContactNote />
+  <ServiceContactDialog />
+</SiteLayout>

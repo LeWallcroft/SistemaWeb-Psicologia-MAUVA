@@ -1,0 +1,25 @@
+{
+  "name": "mauva-psychology-public-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --root apps/web --host 127.0.0.1",
+    "check": "astro check --root apps/web && tsc --noEmit",
+    "build": "npm run check && astro build --root apps/web",
+    "preview": "astro preview --root apps/web --host 127.0.0.1",
+    "test:e2e": "playwright test",
+    "audit:lighthouse": "lighthouse"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "lighthouse": "13.7.0",
+    "typescript": "5.9.3"
+  }
+}

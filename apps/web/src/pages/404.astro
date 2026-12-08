@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { pageMeta } from '../content/site';
+---
+
+<SiteLayout title={pageMeta.notFound.title} description={pageMeta.notFound.description}>
+  <section class="not-found-section">
+    <div class="container not-found-content">
+      <span class="not-found-mark" aria-hidden="true">404</span>
+      <p class="eyebrow">Este camino termina aquí</p>
+      <h1>No encontramos esta página</h1>
+      <p>Puede que el enlace haya cambiado. Vuelve al inicio para continuar explorando.</p>
+      <a class="button" href="/">Volver al inicio</a>
+    </div>
+  </section>
+</SiteLayout>

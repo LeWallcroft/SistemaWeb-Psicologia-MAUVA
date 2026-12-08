@@ -1,0 +1,58 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ContactNote from '../components/ContactNote.astro';
+import { pageMeta, serviceGroups, siteContent } from '../content/site';
+---
+
+<SiteLayout title={pageMeta.home.title} description={pageMeta.home.description}>
+  <section class="hero-section" data-motion-hero>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">MAUVA · Bienestar psicológico y apoyo educativo</p>
+        <h1>Escucharte es <span>el primer paso.</span></h1>
+        <p class="hero-intro">{siteContent.home.intro} Atención cercana para personas, escuelas y organizaciones.</p>
+        <div class="hero-actions">
+          <a class="button" href="/servicios/">Conocer servicios <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href={siteContent.contact.whatsapp}>Contactar por WhatsApp</a>
+        </div>
+        <p class="hero-footnote">Centro de Bienestar Psicológico y Apoyo Educativo MAUVA</p>
+      </div>
+      <figure class="hero-photo">
+        <span class="hero-photo-orbit hero-photo-orbit-a" aria-hidden="true"></span>
+        <span class="hero-photo-orbit hero-photo-orbit-b" aria-hidden="true"></span>
+        <img src="/images/espacio-referencial.webp" alt="Interior luminoso de referencia con plantas; no representa una sede de MAUVA." width="1000" height="667" fetchpriority="high" />
+        <figcaption>Un espacio de referencia para conversar con calma</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section services-section" id="servicios" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-heading" data-motion="reveal"><p class="eyebrow">Tres formas de acompañar</p><h2 id="services-heading">Servicios para cada etapa y comunidad</h2><p class="section-intro">Explora las opciones de acompañamiento, trabajo con organizaciones y apoyo educativo.</p></div>
+      <div class="service-groups">
+        {serviceGroups.map((group, index) => (
+          <article class="service-group" data-motion="reveal" style={`--motion-order:${index}`}>
+            <img src={['/images/home-acompanamiento.webp', '/images/home-empresas.webp', '/images/home-educacion.webp'][index]} alt={['Personas conversando en una sesión de acompañamiento ilustrativa.', 'Personas conversando en una reunión de trabajo ilustrativa.', 'Material escolar sobre una mesa.'][index]} width="1000" height="667" loading="lazy" />
+            <span class="service-index" aria-hidden="true">0{index + 1}</span>
+            <div><h3>{group.title}</h3><p>{group.description}</p><a class="text-link" href={`/servicios/#${['acompanamiento', 'empresariales', 'especializados'][index]}`}>Ver servicios <span aria-hidden="true">↗</span></a></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-section" aria-labelledby="about-heading">
+    <div class="container about-grid" data-motion="reveal">
+      <img src="/images/apoyo-educativo.webp" alt="Libros y materiales de estudio sobre una mesa." width="1000" height="666" loading="lazy" />
+      <div><p class="eyebrow">Nosotros</p><h2 id="about-heading">{siteContent.about.heading}</h2><p>{siteContent.about.body}</p><a class="text-link" href="/nosotros/">Conoce MAUVA <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="section faq-section" id="preguntas" aria-labelledby="faq-heading">
+    <div class="container faq-grid" data-motion="reveal">
+      <div class="faq-intro"><h2 id="faq-heading">Preguntas frecuentes</h2><p>Información clara antes de elegir cómo continuar.</p></div>
+      <div class="faq-list">{siteContent.faqs.map((faq) => <details><summary>{faq.question}<span class="faq-plus" aria-hidden="true"></span></summary><p>{faq.answer}</p></details>)}</div>
+    </div>
+  </section>
+  <ContactNote />
+</SiteLayout>

@@ -1,0 +1,67 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import ProvisionalNotice from '../components/ProvisionalNotice.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const shouldIndex = import.meta.env.PUBLIC_INDEXABLE === 'true' && Boolean(import.meta.env.SITE);
+const canonical = shouldIndex ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={shouldIndex ? 'index, follow' : 'noindex, nofollow'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <ProvisionalNotice />
+    <SiteHeader />
+    <main id="contenido">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const revealTargets = document.querySelectorAll<HTMLElement>('[data-motion="reveal"]');
+
+      if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.setAttribute('data-motion-state', 'visible');
+            currentObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+        revealTargets.forEach((target) => {
+          target.setAttribute('data-motion-state', 'waiting');
+          observer.observe(target);
+        });
+
+        document.addEventListener('focusin', (event) => {
+          const target = (event.target as HTMLElement).closest<HTMLElement>('[data-motion-state="waiting"]');
+          if (!target) return;
+          target.setAttribute('data-motion-state', 'visible');
+          observer.unobserve(target);
+        });
+      }
+    </script>
+  </body>
+</html>

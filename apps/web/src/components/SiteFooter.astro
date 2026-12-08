@@ -1,0 +1,21 @@
+---
+import BrandMark from './BrandMark.astro';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-main">
+      <BrandMark />
+      <p>Escucharte es el primer paso.</p>
+    </div>
+    <nav aria-label="Navegación del pie de página" class="footer-nav">
+      <a href="/servicios/">Servicios</a>
+      <a href="/nosotros/">Nosotros</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <div class="footer-meta">
+      <span>© {new Date().getFullYear()} MAUVA · Centro de Bienestar Psicológico y Apoyo Educativo</span>
+      <span>Fotografías ilustrativas; no representan las instalaciones de MAUVA.</span>
+    </div>
+  </div>
+</footer>

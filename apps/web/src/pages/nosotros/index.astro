@@ -1,0 +1,12 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ContactNote from '../../components/ContactNote.astro';
+import { pageMeta, siteContent } from '../../content/site';
+---
+
+<SiteLayout title={pageMeta.about.title} description={pageMeta.about.description}>
+  <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Conoce MAUVA</p><h1>Nosotros</h1><p class="page-lead">Centro de Bienestar Psicológico y Apoyo Educativo.</p></div></section>
+  <section class="section about-section"><div class="container about-grid"><img src="/images/nosotros.webp" alt="Interior ilustrativo con mesa y silla; no representa una sede de MAUVA." width="1000" height="667" /><div><h2>{siteContent.about.heading}</h2><p>{siteContent.about.body}</p><p>Para información sobre titulaciones y cédulas profesionales, consulta directamente con MAUVA. Los datos verificables se añadirán cuando estén disponibles.</p></div></div></section>
+  <section class="credentials-note"><div class="container"><h2>Formación profesional</h2><p>La información documental de titulación y cédulas se encuentra pendiente de validación; esta página no implica certificación ni aval de una institución pública.</p></div></section>
+  <ContactNote />
+</SiteLayout>

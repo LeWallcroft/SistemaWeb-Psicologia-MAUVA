@@ -1,0 +1,321 @@
+.service-catalog-hero,
+.business-service-hero {
+  background: var(--color-mist);
+}
+
+.service-catalog-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.55fr);
+  align-items: end;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.service-catalog-intro h1,
+.business-service-intro h1 {
+  max-width: none;
+  margin-bottom: 0.7rem;
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 1.03;
+}
+
+.service-catalog-intro p,
+.business-service-intro p {
+  max-width: 39ch;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.65vw, 1.2rem);
+}
+
+.service-catalog-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-catalog-nav a {
+  min-height: 2.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.45rem 0.2rem;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-forest);
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 0.23em;
+}
+
+.service-catalog-nav a:hover,
+.service-catalog-nav a:focus-visible {
+  text-decoration: underline;
+}
+
+.service-catalog {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.service-catalog-category {
+  display: grid;
+  gap: clamp(1.25rem, 2.75vw, 2rem);
+}
+
+.service-catalog-category + .service-catalog-category {
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--color-line);
+}
+
+.service-catalog-category-intro h2,
+.business-service-content h2,
+.business-service-related h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.85rem, 3.5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+}
+
+.service-catalog-category-intro p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.service-catalog-offerings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.7vw, 2rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-catalog-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-mist);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.service-catalog-card-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-sage);
+}
+
+.service-catalog-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.service-catalog-card h3,
+.business-service-content h3,
+.business-service-contact h2 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.service-catalog-card p {
+  max-width: 58ch;
+  margin: 0 0 0.55rem;
+  color: var(--color-muted);
+}
+
+.service-catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+}
+
+.service-catalog-actions p {
+  margin: 0;
+}
+
+.service-catalog-actions .button {
+  min-height: 2.75rem;
+}
+
+.service-catalog-topics {
+  margin-top: 0.7rem;
+  color: var(--color-forest);
+}
+
+.service-catalog-topics summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding-block: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+}
+
+.service-catalog-topics ul,
+.business-service-workshop-topics {
+  margin-block: 0.35rem 0.75rem;
+  padding-inline-start: 1.4rem;
+  color: var(--color-muted);
+}
+
+.business-service-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 6.5vw, 5.75rem);
+}
+
+.business-service-intro h1 {
+  overflow-wrap: break-word;
+}
+
+.business-service-back {
+  min-height: 2.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.business-service-intro p {
+  margin-bottom: 1.35rem;
+}
+
+.business-service-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  background: var(--color-sage);
+  animation: business-image-enter var(--motion-emphasis) var(--ease-emphasis) both;
+}
+
+@keyframes business-image-enter {
+  from { clip-path: inset(0 0 0 4% round var(--radius-card)); }
+  to { clip-path: inset(0 round var(--radius-card)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-service-photo { animation: none; }
+}
+
+.business-service-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.48fr);
+  align-items: start;
+  gap: clamp(2.5rem, 8vw, 7.5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.business-service-content p,
+.business-service-contact p {
+  color: var(--color-muted);
+}
+
+.business-service-content > :last-child {
+  margin-bottom: 0;
+}
+
+.business-service-requirements {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.4rem 0 0.85rem;
+}
+
+.business-service-requirements div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.42fr) minmax(0, 1fr);
+  gap: 0.55rem 1.25rem;
+  padding: 0.65rem 0.9rem;
+  border-inline-start: 3px solid var(--color-honey);
+  background: var(--color-mist);
+}
+
+.business-service-requirements dt {
+  font-weight: 700;
+}
+
+.business-service-requirements dd {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.business-service-source {
+  min-height: 2.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.business-service-content h3 {
+  margin-top: 1.5rem;
+}
+
+.business-service-contact {
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  background: var(--color-mist);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+}
+
+.business-service-contact .button {
+  display: flex;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: 0.7rem;
+  text-align: center;
+}
+
+.business-service-related {
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem);
+  color: var(--color-paper);
+  background: var(--color-forest-hover);
+}
+
+.business-service-related-link {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  text-underline-offset: 0.23em;
+}
+
+.business-service-related-link:focus-visible {
+  outline-color: var(--color-honey);
+}
+
+@media (max-width: 760px) {
+  .service-catalog-intro,
+  .service-catalog-offerings,
+  .business-service-hero-inner,
+  .business-service-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .business-service-photo {
+    aspect-ratio: 3 / 2;
+  }
+
+  .service-catalog-card-photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 520px) {
+  .business-service-requirements div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

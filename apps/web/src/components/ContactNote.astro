@@ -1,0 +1,22 @@
+---
+import { siteContent } from '../content/site';
+
+interface Props { emailOnly?: boolean }
+const { emailOnly = false } = Astro.props;
+---
+
+<section class="contact-section" id="contacto" aria-labelledby="contact-heading">
+  <div class="contact-orbit" aria-hidden="true"></div>
+  <div class="container contact-inner">
+    <div>
+        <p class="eyebrow eyebrow-light">Estamos para escucharte</p>
+        <h2 id="contact-heading">{siteContent.contact.title ?? 'Conversemos sobre el siguiente paso'}</h2>
+        <p class="contact-copy">Evita incluir información de salud en tu primer mensaje.</p>
+    </div>
+    <div class="contact-pending" aria-label="Canales de contacto">
+      <p class="contact-channel-label">Canales de contacto</p>
+      <p class="contact-email">Contacto empresarial pendiente de habilitación.</p>
+      {!emailOnly && <a class="button contact-whatsapp" href={siteContent.contact.whatsapp}>WhatsApp</a>}
+    </div>
+  </div>
+</section>

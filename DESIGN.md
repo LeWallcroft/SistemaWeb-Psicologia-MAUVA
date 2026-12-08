@@ -1,0 +1,69 @@
+# DESIGN — MAUVA
+
+**Estado:** identidad adaptada con los activos y la paleta entregados por la cliente; revisión comercial del resultado final pendiente. Este documento describe la versión local, no autoriza publicación.
+
+## Dirección visual
+
+Una presencia cercana y clara para acompañamiento psicológico, capacitación empresarial y apoyo educativo. La marca aportó su logotipo y el PDF empresarial orienta una paleta violeta/lila con acento dorado. El diseño combina fotografía ilustrativa, titulares editoriales, superficies lilas suaves y llamadas directas. Las fotos de stock se identifican como referencias; no representan sedes ni clientes de MAUVA.
+
+## Principios
+
+- Lema de marca: «Escucharte es el primer paso».
+- Dar rutas claras hacia cada uno de los tres grupos de servicios y sus páginas de detalle.
+- Usar WhatsApp para acompañamiento y apoyo escolar; correo para servicios empresariales.
+- Informar el alcance pendiente cuando MAUVA aún no ha confirmado detalles.
+- No presentar acreditaciones, cédulas ni vínculo oficial con SEP sin pruebas verificables y autorización de uso del escudo.
+- El diálogo empresarial es solo una maqueta: controles deshabilitados, sin formulario, envío ni almacenamiento.
+- Mantener HTML estático y semántico; JavaScript progresivo se limita al diálogo y a reveals por desplazamiento.
+
+## Tokens de color
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-ink` | `#292235` | Texto principal |
+| `--color-brand` | `#53409E` | Violeta de marca muestreado del PDF |
+| `--color-forest` | `#49347B` | Acciones, enlaces y tono primario |
+| `--color-forest-hover` | `#392660` | Hover/active |
+| `--color-mist` | `#F4F0FB` | Superficie clara |
+| `--color-paper` | `#FFFEFE` | Fondo |
+| `--color-sage` | `#E6E1F3` | Lila de marca y avisos |
+| `--color-moss` | `#76649F` | Detalle secundario |
+| `--color-honey` | `#D7A956` | Acento del PDF, uso limitado |
+| `--color-muted` | `#514B5B` | Texto secundario accesible |
+| `--color-line` | `#D3CCE2` | Bordes |
+| `--color-focus` | `#803B79` | Foco visible |
+
+La paleta usa el violeta muestreado `#53409E` y lila claro aproximado `#E6E1F3` observados en el PDF recibido; los tonos oscuros de texto/acción se ajustaron para contraste. Confirmar valores exactos con los originales vectoriales o archivos de marca antes de impresión/publicación final. Los pares se comprueban con axe automatizado, complementado por inspección manual.
+
+## Tipografía y composición
+
+- Pila de sistema: Arial, Helvetica, sans-serif; sin fuentes de terceros.
+- Base 16 px / 1.65; h1 con `clamp()` hasta 5.65 rem; lectura máxima aproximada 48 rem.
+- Contenedor máximo 75 rem; espaciado basado en 4 px; esquinas entre 0.5 y 1.25 rem.
+- Hero editorial con fotografía ilustrativa; los grupos de servicio cambian de escala y alineación para crear ritmo. En móvil se apilan con leves sangrías alternas.
+- Logotipo oficial provisto por la cliente, mostrado en encabezado y pie sin alteración.
+- El sello SEP no se incluye.
+
+## Activos
+
+- `apps/web/public/images/mauva-logo.png`: copia sin edición de `docs/info/LOGO MAUVA PNG.png`.
+- `espacio-referencial.webp` y `apoyo-educativo.webp`: imágenes Pexels ya inventariadas en `docs/design-references/descargas/README.md`, optimizadas localmente a WebP. La primera fotografía se señala como ilustrativa y no como sede real.
+- No se integraron animaciones Lottie, vídeo automático ni librerías de motion. CSS y un `IntersectionObserver` pequeño coordinan las transiciones; los textos no dependen de opacidad y el contenido sigue visible sin JavaScript.
+
+## Componentes y estados
+
+`SiteHeader`, `SiteFooter`, grupos de servicios, detalle de servicio, enlaces directos de contacto, `ServiceContactDialog`, preguntas nativas `details/summary`, avisos provisionales y página 404. Los controles de solicitud empresarial aparecen deshabilitados hasta que se definan aviso de privacidad, responsable y tratamiento de datos.
+
+## Responsive y accesibilidad
+
+Diseño mobile-first y comprobación en 360, 390, 768, 1024 y 1440 px. Navegación móvil con `details/summary`; enlaces descriptivos, foco visible, HTML semántico, alt y dimensiones explícitas en imágenes, teclado y `prefers-reduced-motion`. WCAG 2.2 AA es objetivo; el resultado axe no equivale a certificación ni sustituye revisión manual.
+
+## Sistema de movimiento MVP 1.1
+
+Los tokens `--motion-*` y `--ease-*` controlan duraciones, curvas, distancias y desfases. El hero conserva el lema y texto visibles en la carga inicial; solo usa movimiento corto de entrada, recorte fotográfico y órbitas decorativas suaves. Los servicios alternan composición en escritorio y apilan en móvil. Reveals progresivos usan desplazamiento vertical pequeño, sin desvanecer texto; los enlaces, imágenes, botones, FAQ y sello de página responden con microinteracciones. La especificación completa y límites se encuentran en [`docs/design/MOTION.md`](docs/design/MOTION.md).
+
+## Revisión de servicios
+
+Actualización de cliente: cada servicio tiene su propia tarjeta e imagen, dos columnas en escritorio y una en móvil. FAQ usa superficie lila; enlaces y estados de interacción siguen los tokens violeta. Contacto destaca WhatsApp y señala que el canal empresarial está pendiente. No mostrar el buzón interno en HTML.
+
+El directorio agrupa acompañamiento, empresas y apoyo educativo en composiciones editoriales con fotografía distinta por contexto. Los contenidos de acompañamiento y apoyo educativo se leen en el directorio; únicamente los dos servicios empresariales cuentan con detalle. Los detalles incorporan una portada fotográfica y bloques de lectura, conservando los colores y controles establecidos. Las fotografías de stock no representan personas ni sedes de MAUVA; su procedencia está en `docs/design-references/FOTOS-MVP12.md`.

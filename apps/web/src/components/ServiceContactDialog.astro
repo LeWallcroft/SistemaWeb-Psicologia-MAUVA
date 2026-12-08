@@ -1,0 +1,33 @@
+<dialog class="contact-dialog" aria-labelledby="dialog-heading">
+  <div class="dialog-inner">
+    <button class="dialog-close" type="button" aria-label="Cerrar ventana">×</button>
+    <p class="eyebrow">Contacto empresarial</p>
+    <h2 id="dialog-heading">Solicitar información</h2>
+    <p class="dialog-service">Servicio escogido: <strong data-selected-service></strong></p>
+    <p class="dialog-warning">Vista de diseño. Este formulario no envía ni almacena información. No introduzcas datos reales.</p>
+    <fieldset disabled>
+      <label>Empresa<input type="text" autocomplete="off" /></label>
+      <label>Nombre representante<input type="text" autocomplete="off" /></label>
+      <label>Correo corporativo<input type="email" autocomplete="off" /></label>
+      <label>Teléfono<input type="tel" autocomplete="off" /></label>
+      <label class="dialog-consent"><input type="checkbox" /> He leído y acepto los Términos y Condiciones y la Política de privacidad.</label>
+      <button class="button" type="button">Enviar solicitud</button>
+    </fieldset>
+    <p class="dialog-contact">El contacto por correo estará disponible cuando se complete su integración.</p>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.contact-dialog');
+  const selectedService = dialog?.querySelector<HTMLElement>('[data-selected-service]');
+  document.querySelectorAll<HTMLButtonElement>('.js-open-contact').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!dialog || !selectedService) return;
+      selectedService.textContent = button.dataset.service ?? '';
+      dialog.showModal();
+    });
+  });
+  dialog?.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

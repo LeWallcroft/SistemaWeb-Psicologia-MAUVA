@@ -1,0 +1,13 @@
+node_modules/
+apps/web/dist/
+apps/web/.astro/
+playwright-report/
+test-results/
+coverage/
+artifacts/lighthouse-*.json
+artifacts/sites-demo-work/
+.env
+.env.*
+!.env.example
+Stylo-skills/
+

@@ -1,0 +1,91 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
+import { allServices } from '../../content/site';
+import '../../styles/services.css';
+
+export function getStaticPaths() {
+  const businessServices = allServices.filter((service) => service.slug.startsWith('empresariales/'));
+
+  return businessServices.map((service) => ({
+    params: { slug: service.slug },
+    props: { service, relatedServices: businessServices.filter((related) => related.slug !== service.slug) },
+  }));
+}
+
+const { service, relatedServices } = Astro.props;
+const isNom = service.slug === 'empresariales/consultoria-nom-035';
+const photo = isNom
+  ? { src: '/images/detalle-nom.webp', alt: 'Una persona presenta información a un equipo reunido en una sala.', height: 733 }
+  : { src: '/images/detalle-talleres.webp', alt: 'Personas sentadas en una sala de capacitación, mirando hacia el frente.', height: 1650 };
+const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11_C.html';
+---
+
+<SiteLayout title={`${service.title} | MAUVA`} description={service.description}>
+  <section class="business-service-hero" aria-labelledby="business-service-heading">
+    <div class="container business-service-hero-inner">
+      <div class="business-service-intro">
+        <a class="text-link business-service-back" href="/servicios/#empresariales"><span aria-hidden="true">←</span> Servicios empresariales</a>
+        <h1 id="business-service-heading">{service.title}</h1>
+        <p>{service.description}</p>
+        <button class="button js-open-contact" type="button" data-service={service.title}>Ver opciones de contacto</button>
+      </div>
+      <img class="business-service-photo" src={photo.src} alt={photo.alt} width="1100" height={photo.height} decoding="async" />
+    </div>
+  </section>
+
+  <div class="container business-service-layout">
+    <section class="business-service-content" data-motion="reveal" aria-labelledby="business-service-content-heading">
+      {isNom ? (
+        <>
+          <h2 id="business-service-content-heading">¿Qué establece la NOM-035?</h2>
+          <p>La NOM-035-STPS-2018 establece medidas para prevenir los factores de riesgo psicosocial y promover un entorno organizacional favorable. Aplica a los centros de trabajo en México, con obligaciones que varían según el número de personas trabajadoras.</p>
+          <dl class="business-service-requirements">
+            <div>
+              <dt>Hasta 15 personas</dt>
+              <dd>Aplican obligaciones de prevención, como contar con una política por escrito y difundir información sobre los riesgos.</dd>
+            </div>
+            <div>
+              <dt>De 16 a 50 personas</dt>
+              <dd>También se deben identificar y analizar los factores de riesgo psicosocial.</dd>
+            </div>
+            <div>
+              <dt>Más de 50 personas</dt>
+              <dd>Además, se debe evaluar el entorno organizacional.</dd>
+            </div>
+          </dl>
+          <p><a class="text-link business-service-source" href={officialNom}>Leer la NOM-035-STPS-2018 en el Diario Oficial de la Federación</a></p>
+          <h3>Alcance de la consultoría</h3>
+          <p>La consultoría puede ayudarte a revisar las disposiciones aplicables y organizar acciones de prevención. Consulta con MAUVA el alcance de la orientación. El cumplimiento de las obligaciones corresponde al centro de trabajo.</p>
+        </>
+      ) : (
+        <>
+          <h2 id="business-service-content-heading">Bienestar y desarrollo en el trabajo</h2>
+          <p>La propuesta se dirige a organizaciones interesadas en el bienestar emocional y la convivencia de sus equipos.</p>
+          <h3>Temas de referencia</h3>
+          <ul class="business-service-workshop-topics">
+            <li>Gestión del estrés en el trabajo</li>
+            <li>Competencias interpersonales en el trabajo</li>
+          </ul>
+          <p>El temario, la duración, la modalidad y el alcance están pendientes de definición con MAUVA.</p>
+        </>
+      )}
+    </section>
+
+    <aside class="business-service-contact" data-motion="reveal" id="contacto" aria-labelledby="business-service-contact-heading">
+      <h2 id="business-service-contact-heading">Consulta para tu organización</h2>
+      <p>El contacto para organizaciones está pendiente de habilitación.</p>
+      <button class="button button-small button-outline js-open-contact" type="button" data-service={service.title}>Ver maqueta de solicitud</button>
+    </aside>
+  </div>
+
+  <section class="business-service-related" aria-labelledby="business-service-related-heading">
+    <div class="container">
+      <h2 id="business-service-related-heading">También para empresas</h2>
+      {relatedServices.map((related) => (
+        <a class="business-service-related-link" href={`/servicios/${related.slug}/`}>{related.title} <span aria-hidden="true">→</span></a>
+      ))}
+    </div>
+  </section>
+  <ServiceContactDialog />
+</SiteLayout>

@@ -1,5 +1,7 @@
 # Validación — MVP-01
 
+> Para resultados vigentes de estabilización, consulte [`MVP-14.md`](MVP-14.md). Las secciones siguientes son el registro histórico de sus versiones.
+
 Fecha: 2026-12-07. Entorno: Windows, Node 24.14.1, npm 11.11.0. Dependencias instaladas de forma reproducible con `npm ci --no-audit --no-fund` y lockfile.
 
 ## Verificaciones ejecutadas

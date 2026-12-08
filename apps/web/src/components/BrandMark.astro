@@ -3,7 +3,19 @@ import { siteContent } from '../content/site';
 ---
 
 <a class="brand" href="/">
-  <img class="brand-mark" src="/images/mauva-logo.png" alt="" width="56" height="56" />
+  <picture>
+    <source type="image/webp" srcset="/images/mauva-logo-128.webp 128w, /images/mauva-logo-192.webp 192w" sizes="3.25rem" />
+    <img
+      class="brand-mark"
+      src="/images/mauva-logo.png"
+      srcset="/images/mauva-logo-128.png 128w, /images/mauva-logo-192.png 192w"
+      sizes="3.25rem"
+      alt=""
+      width="1080"
+      height="1080"
+      decoding="async"
+    />
+  </picture>
   <span class="brand-copy">
     <strong>{siteContent.brand.name}</strong>
     <span>{siteContent.brand.label}</span>

@@ -67,3 +67,9 @@ Los tokens `--motion-*` y `--ease-*` controlan duraciones, curvas, distancias y 
 Actualización de cliente: cada servicio tiene su propia tarjeta e imagen, dos columnas en escritorio y una en móvil. FAQ usa superficie lila; enlaces y estados de interacción siguen los tokens violeta. Contacto destaca WhatsApp y señala que el canal empresarial está pendiente. No mostrar el buzón interno en HTML.
 
 El directorio agrupa acompañamiento, empresas y apoyo educativo en composiciones editoriales con fotografía distinta por contexto. Los contenidos de acompañamiento y apoyo educativo se leen en el directorio; únicamente los dos servicios empresariales cuentan con detalle. Los detalles incorporan una portada fotográfica y bloques de lectura, conservando los colores y controles establecidos. Las fotografías de stock no representan personas ni sedes de MAUVA; su procedencia está en `docs/design-references/FOTOS-MVP12.md`.
+
+### Optimización de medios — MVP 1.4
+
+Se preservan las imágenes fuente. Las 14 fotografías WebP activas tienen variantes 480w/768w; `srcset` y `sizes` eligen según ancho y densidad. El logotipo mantiene transparencia y fallback PNG con variantes PNG/WebP de 128/192 px. El hero conserva carga eager prioritaria (`fetchpriority="high"`); las imágenes bajo el primer viewport conservan carga diferida. La evidencia y tabla de tamaños está en [`docs/testing/MVP-14.md`](docs/testing/MVP-14.md).
+
+La validación responsiva incluye 320 px; el overflow de cabecera reportado antes no se reprodujo en el checkout actual. No se alteraron paleta, composición ni Motion Design System.

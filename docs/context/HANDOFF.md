@@ -56,3 +56,11 @@
 - Publicación autorizada por la cliente en esta sesión: Site público existente actualizado a versión 2. Despliegue Sites `appgdep_6b17ccf0f264819197864c65eb0e8898`, URL https://mauva-psychology-demo.maroonpepper64.chatgpt.site. Smoke HTTP posterior: `/`, `/servicios/`, `/nosotros/`, detalle de pláticas, consultoría NOM-035 y `/robots.txt` respondieron 200; `/equipo/` responde 404; robots conserva `Disallow: /`. Se preservó el slug/audiencia pública existentes.
 - El título visible del Site en Sites se actualizó a “MAUVA — Demostración pública MVP-01”.
 - La publicación en Sites actualiza el repositorio fuente interno de Sites; no se hizo push al repositorio GitHub del proyecto. La demo sigue sin indexación y no equivale a producción.
+
+## Estabilización MVP 1.4 — 2026-12-08
+
+- Se optimizaron imágenes responsivas y se amplió la validación de preview; comparación y capturas: [`docs/testing/MVP-14.md`](../testing/MVP-14.md).
+- Build aprobado: Astro/TypeScript sin errores, avisos ni sugerencias; seis rutas estáticas. Playwright Chromium 19/19; axe WCAG 2.2 A/AA sin infracciones automáticas en cinco rutas. No hubo overflow a 320/360/390/768/1024/1440 en inicio, servicios ni detalle NOM-035. La incidencia anterior en 320 no se reprodujo.
+- Lighthouse local: escritorio 100/100/100/66, LCP 429 ms; móvil 98/100/100/66, LCP 1,902 ms. TBT/CLS 0. La transferencia total de imágenes de portada bajó 66.9% escritorio y 54.6% móvil. SEO 66 conserva el `noindex` intencional.
+- Firefox/WebKit no estaban disponibles; no se instalaron. No se publicó versión nueva; Sites conserva los recursos anteriores, así que la medición remota no evalúa la optimización local.
+- Git: `main`, commit previo `3e63c16`. `origin` ya estaba configurado y en el mismo HEAD al inicio; no se consultó ni alteró. La solicitud autorizó commit local. Mantener fuera `docs/info/`, `Stylo-skills/`, artefactos, PDFs comerciales, HTML exportado y JPEGs no relacionados.

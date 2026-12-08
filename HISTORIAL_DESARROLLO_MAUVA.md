@@ -306,3 +306,15 @@ No consta uso de Serena en la última evaluación Lighthouse ni en la creación 
 ## 9. Registro de este archivo
 
 Se creó `HISTORIAL_DESARROLLO_MAUVA.md` en la raíz autorizada para reunir los hitos del chat y evidencia documental disponible. La creación de este archivo es el único cambio realizado en respuesta a la solicitud actual; el estado de Git fue consultado y no se creó commit.
+
+## 10. Estabilización técnica MVP 1.4 — 2026-12-08
+
+- Solicitud: auditar Git sin push/publicación; retener Lighthouse local/remoto antes/después; optimizar imágenes preservando originales y prioridad LCP; validar 320 px y otros anchos; mantener Motion, noindex, catálogo y privacidad; correr build/E2E/a11y y actualizar documentación/Notion.
+- Estado inicial: rama `main`, commit `3e63c16` (`feat: implementa sitio público MVP de MAUVA`). `origin` ya estaba configurado por acción anterior del usuario y apuntaba al mismo HEAD; no se consultó ni alteró remotamente. Había recursos no seguidos (material en `docs/info`, Stylo, PDF Lighthouse, export HTML, imágenes antiguas y artefactos); se preservaron y excluirán del commit.
+- Lighthouse se guardó antes de tocar código. Una primera corrida local apuntó por accidente a Astro dev y quedó marcada como inválida. Comparación válida sobre `astro preview`, Chromium 159 limpio y Lighthouse 13.7.0: informes en `artifacts/mvp14/{baseline,after}/`.
+- Se generaron variantes 480w/768w para 14 fotos WebP activas y 128/192 para logo PNG/WebP; se integró `srcset`/`sizes` en portada, Nosotros, directorio y detalles empresariales. Hero sigue eager y con `fetchpriority=high`. Fuentes intactas, PNG transparente preservado.
+- Bytes de imagen en Lighthouse bajaron 425,924→140,892 (escritorio) y 425,924→193,254 (móvil). Performance local 100 desktop y 98 móvil; Accessibility/Best Practices 100; SEO 66 por `noindex`; CLS/TBT cero. Sites quedó sin cambios y conserva recursos anteriores.
+- Playwright detectó el puerto 4321 ocupado por un servidor Astro dev. E2E ahora usa preview separado en localhost:4322, sin detener el servidor existente. Se añadieron guardas responsive y de imágenes/diálogo a 320 px; las 18 mediciones/capturas de inicio, Servicios y detalle NOM-035 no muestran overflow.
+- Build correcto; Playwright 19/19; axe sin infracciones automáticas en cinco rutas. Movimiento reducido, teclado, diálogo en ancho estrecho, contenido sin JS y carga responsiva cubiertos. Firefox/WebKit no estaban disponibles; lector de pantalla y métricas de campo no se probaron.
+- Resultados en `docs/testing/MVP-14.md`, `DESIGN.md`, `docs/context/KNOWLEDGE.md`, `docs/context/HANDOFF.md` y este historial. Notion recibe una nota factual sin cambiar ADR/propuestas.
+- No se inició CRM, no se habilitó formulario, no se hizo push/publicación ni se alteró `noindex`. Se autorizó commit local; su SHA se registra después de crearlo.

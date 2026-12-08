@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
 import { allServices } from '../../content/site';
+import { responsiveImageSrcSet } from '../../utils/responsive-image';
 import '../../styles/services.css';
 
 export function getStaticPaths() {
@@ -16,8 +17,8 @@ export function getStaticPaths() {
 const { service, relatedServices } = Astro.props;
 const isNom = service.slug === 'empresariales/consultoria-nom-035';
 const photo = isNom
-  ? { src: '/images/detalle-nom.webp', alt: 'Una persona presenta información a un equipo reunido en una sala.', height: 733 }
-  : { src: '/images/detalle-talleres.webp', alt: 'Personas sentadas en una sala de capacitación, mirando hacia el frente.', height: 1650 };
+  ? { src: '/images/detalle-nom.webp', alt: 'Una persona presenta información a un equipo reunido en una sala.', width: 1100, height: 733 }
+  : { src: '/images/detalle-talleres.webp', alt: 'Personas sentadas en una sala de capacitación, mirando hacia el frente.', width: 1100, height: 1650 };
 const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11_C.html';
 ---
 
@@ -30,7 +31,16 @@ const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11
         <p>{service.description}</p>
         <button class="button js-open-contact" type="button" data-service={service.title}>Ver opciones de contacto</button>
       </div>
-      <img class="business-service-photo" src={photo.src} alt={photo.alt} width="1100" height={photo.height} decoding="async" />
+      <img
+        class="business-service-photo"
+        src={photo.src}
+        srcset={responsiveImageSrcSet(photo.src, photo.width)}
+        sizes="(max-width: 800px) calc(100vw - 2rem), 42vw"
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        decoding="async"
+      />
     </div>
   </section>
 

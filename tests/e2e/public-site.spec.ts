@@ -7,7 +7,7 @@ const routes = [
   '/servicios/empresariales/consultoria-nom-035/',
   '/servicios/empresariales/talleres-desarrollo-equipos/',
 ];
-const supportedViewports = [360, 390, 768, 1024, 1440];
+const supportedViewports = [320, 360, 390, 768, 1024, 1440];
 
 test('home shows client tagline, identity, services and direct contact routes', async ({ page }) => {
   await page.goto('/');
@@ -95,6 +95,42 @@ test('mobile navigation disclosure responds to a touch tap', async ({ browser })
   await menu.getByRole('link', { name: 'Inicio' }).tap();
   await expect(page).toHaveURL(/\/$/);
   await context.close();
+});
+
+test('responsive images load matching WebP variants and preserve the prioritized hero', async ({ browser, page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const logo = page.getByRole('banner').locator('.brand img');
+  await expect(logo).toHaveAttribute('srcset', /mauva-logo-128\.png 128w/);
+  await expect(page.getByRole('banner').locator('.brand source[type="image/webp"]')).toHaveAttribute('srcset', /mauva-logo-128\.webp 128w/);
+
+  const hero = page.locator('.hero-photo img');
+  await expect(hero).toHaveAttribute('fetchpriority', 'high');
+  await expect(hero).not.toHaveAttribute('loading', 'lazy');
+  await expect(hero).toHaveAttribute('srcset', /espacio-referencial-480\.webp 480w/);
+  await expect.poll(() => hero.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain('espacio-referencial-480.webp');
+  expect(await hero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+
+  const retina = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  await retina.goto('/');
+  const retinaHero = retina.locator('.hero-photo img');
+  await expect.poll(() => retinaHero.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain('espacio-referencial-768.webp');
+  expect(await retinaHero.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await retina.close();
+});
+
+test('enterprise contact dialog fits a 320px viewport and remains keyboard dismissible', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/servicios/');
+  await page.getByRole('button', { name: 'Contactar por Consultoría NOM-035' }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  const bounds = await dialog.boundingBox();
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBeGreaterThanOrEqual(0);
+  expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
 });
 
 test('motion reveals after scrolling and navigation history remains native', async ({ page }) => {

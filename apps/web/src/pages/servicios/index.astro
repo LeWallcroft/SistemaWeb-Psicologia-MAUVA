@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import ContactNote from '../../components/ContactNote.astro';
 import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
 import { pageMeta, serviceGroups, siteContent } from '../../content/site';
+import { responsiveImageSrcSet } from '../../utils/responsive-image';
 import '../../styles/services.css';
 
 const categoryLabels: Record<string, string> = {
@@ -98,7 +99,17 @@ const schoolTopics = [
 
             return (
               <li class="service-catalog-card">
-                <img class="service-catalog-card-photo" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={id === 'acompanamiento' ? 'eager' : 'lazy'} decoding="async" />
+                <img
+                  class="service-catalog-card-photo"
+                  src={photo.src}
+                  srcset={responsiveImageSrcSet(photo.src, photo.width)}
+                  sizes="(max-width: 800px) calc(100vw - 2rem), (max-width: 1200px) 50vw, 40vw"
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading={id === 'acompanamiento' ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
                 <div class="service-catalog-card-body">
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>

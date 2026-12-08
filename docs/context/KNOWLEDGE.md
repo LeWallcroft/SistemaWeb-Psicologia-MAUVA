@@ -18,6 +18,7 @@
 - [`DESIGN.md`](../../DESIGN.md): tokens y reglas visuales de la actualización entregada a revisión de cliente.
 - [`docs/design-references/INVENTORY.md`](../design-references/INVENTORY.md): inventario de referencias revisadas y restricciones.
 - [`docs/testing/MVP-01.md`](../testing/MVP-01.md): validaciones y límites observados.
+- [`docs/testing/MVP-14.md`](../testing/MVP-14.md): auditoría Git, comparación Lighthouse, optimización de imágenes y responsive 320–1440 px.
 
 ## Invariantes de privacidad
 
@@ -42,6 +43,7 @@ Revisión de cliente posterior: texto de Nosotros procede del PDF comercial en `
 Actualización posterior: el directorio expone solo detalles empresariales. El contenido de NOM-035 cita la versión del Diario Oficial; las fotos distintas y sus fuentes están en `docs/design-references/FOTOS-MVP12.md`. La constancia local requiere revisión independiente: el acceso del navegador al PDF local fue bloqueado por política y no se ha comprobado su contenido.
 
 - [`docs/design/MOTION.md`](../design/MOTION.md): decisiones de movimiento, Motion Tokens, observaciones Playwright de CEMEPI/Diferente/Egnyte, métricas y limitaciones.
+- Evidencia de MVP 1.4: informes Lighthouse y capturas locales en `artifacts/mvp14/{baseline,after}/`.
 - [`docs/adr/0002-motion-public-web.md`](../adr/0002-motion-public-web.md): decisión local de CSS nativo + IntersectionObserver progresivo, sin librería ni navegación de cliente.
 - [`DESIGN.md`](../../DESIGN.md): sistema visual actual y principios de movimiento de la versión cliente.
 - Evidencia visual: capturas comparativas en `artifacts/mvp1-home-*-*.png`, grabación `artifacts/motion-evidence/home-services.webm`; referencias en `artifacts/references/`.

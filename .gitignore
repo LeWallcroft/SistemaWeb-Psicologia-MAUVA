@@ -5,6 +5,7 @@ playwright-report/
 test-results/
 coverage/
 artifacts/lighthouse-*.json
+artifacts/mvp14/
 artifacts/sites-demo-work/
 .env
 .env.*

@@ -68,7 +68,7 @@ La persona usuaria informó que el MVP-01 público se había mostrado al cliente
 
 #### Aclaraciones de contenido, correo y SEP
 
-Se aclaró que la descripción extensa de actividades escolares y adolescentes debía utilizarse solo en “Pláticas gratuitas para escuelas”; la información de los talleres empresariales seguía pendiente. La cliente indicó que el correo autorizado de contacto empresarial era `psiclauramuvalle@gmail.com` y que solicitaría la cédula verificable al cliente.
+Se aclaró que la descripción extensa de actividades escolares y adolescentes debía utilizarse solo en “Pláticas gratuitas para escuelas”; la información de los talleres empresariales seguía pendiente. La cliente autorizó un correo para contacto empresarial, cuyo valor se omite de la documentación versionada por privacidad, y solicitaría la cédula verificable.
 
 Una petición posterior dijo que existía una constancia local de titulación. El acceso a esa constancia fue bloqueado por la política del navegador, y no se validó su contenido. Por ello no se afirmó titulación o respaldo SEP ni se publicó el escudo. En checkpoints posteriores se mantuvo la constancia como pendiente de revisión independiente; la autorización para reproducir el escudo tampoco se consideró resuelta.
 
@@ -318,3 +318,50 @@ Se creó `HISTORIAL_DESARROLLO_MAUVA.md` en la raíz autorizada para reunir los 
 - Build correcto; Playwright 19/19; axe sin infracciones automáticas en cinco rutas. Movimiento reducido, teclado, diálogo en ancho estrecho, contenido sin JS y carga responsiva cubiertos. Firefox/WebKit no estaban disponibles; lector de pantalla y métricas de campo no se probaron.
 - Resultados en `docs/testing/MVP-14.md`, `DESIGN.md`, `docs/context/KNOWLEDGE.md`, `docs/context/HANDOFF.md` y este historial. Notion recibe una nota factual sin cambiar ADR/propuestas.
 - No se inició CRM, no se habilitó formulario, no se hizo push/publicación ni se alteró `noindex`. Se autorizó commit local; su SHA se registra después de crearlo.
+
+## Cierre funcional MVP 1.5 — 2026-12-08
+
+### Solicitud y límites
+
+- El usuario solicitó completar el sitio público con formulario empresarial, arquitectura serverless, correo transaccional, enlaces/mensajes de WhatsApp centralizados, iconografía consistente, evaluación profesional/SEP, solución de pendientes MVP 1.4, pruebas y actualización documental/Notion.
+- Límites mantenidos: Astro estático; no iniciar CRM/CMS/panel/agenda/autenticación/base de datos; no desplegar ni hacer push; no activar envío real, no contactar a la responsable, no exponer el buzón ni hacer captura PII real; conservar noindex; no divulgar la constancia ni alegar aval SEP.
+- Estado inicial en la raíz autorizada `F:\Proyectos\Pagina psicologia CRM`, rama `main`, HEAD `28a3fb4 perf: estabiliza web y optimiza imágenes`, archivos versionados limpios. No se cambió de checkout. Existían recursos y documentos no seguidos; se preservaron y excluyeron de staging.
+
+### Implementación técnica y funcional
+
+- Astro 7.4.14 continúa generando páginas estáticas. `worker/index.ts` añade `POST /api/consultas-empresariales` same-origin y delega las rutas estáticas al binding `ASSETS` de Cloudflare Workers Static Assets. `wrangler.jsonc` mantiene `CONTACT_MODE=disabled`, API antes de assets y 404 propio.
+- Se propone Worker + Static Assets + Resend + Turnstile para staging/producción, sin aprobación global ni configuración de cuentas. `CONTACT_TO` se lee solo desde configuración privada del servidor; no se guarda en código. Remitente fijo y verificado, Reply-To validado, allowlist empresarial, texto/HTML seguros, cuerpo 8 KiB, rate limiting, honeypot, Siteverify, respuestas no-store y error genérico. Sin DB y sin logs de PII.
+- `npm run dev:contact` crea una prueba únicamente local: entorno loopback y fixture `@example.test`; simula aceptación, no hace egress, no guarda solicitudes ni avisa al buzón. Live no está disponible desde el build normal. El API de Resend y Turnstile no se probó con credenciales/cuentas reales.
+- El formulario selecciona servicio desde el botón, conserva entradas en fallos recuperables, indica carga/error/éxito simulado/aceptación del proveedor, no afirma entrega de bandeja y renueva el token anti-bot sin cambiar el identificador de reintento.
+- `apps/web/src/lib/contact-links.ts` centraliza el teléfono y los textos de WhatsApp de los siete contextos autorizados. Navegación sigue como navegación; CTA general/acompañamiento usa WhatsApp; empresas conserva formulario primario; WhatsApp de escuelas/clases queda pendiente de confirmación. No se mandan mensajes automáticamente. El número +52 868 393 0824 requiere confirmación comercial.
+- `ArrowIcon.astro` ofrece SVG funcional de trazo propio; iconos flecha/cerrar dejaron símbolos improvisados; FAQ mantiene el signo CSS. No hay biblioteca de iconos en runtime ni logos de terceros.
+- Constancia recibida: Constancia de Situación Profesional de dos páginas, con campos de registro y ruta de verificación; no es el título original ni se autenticó externamente su QR/registro. No se divulgaron identificadores. El recurso de logotipo SEP incorpora el Escudo Nacional; no se proporcionó autorización específica para reproducirlo. Se excluyó y no se afirma aval, certificación o patrocinio institucional.
+
+### Correcciones y revisión independiente
+
+- Revisión de seguridad independiente reportó: `application/json` validado solo por prefijo, mock remoto con honeypot respondía aceptación, configuración explícita Turnstile no ejecutaba `render`, token del captcha afectaba la clave de reintento, rate limit tras parsear el cuerpo, y `.dev.vars`/`.wrangler` sin exclusión.
+- Se escribieron/revisaron pruebas negativas; antes del arreglo, dos pruebas fallaron de forma reproducible. Se cambiaron los controles para exigir tipo MIME exacto, rechazar mock fuera de loopback antes de leer el body, limitar live antes de parsear, renderizar Turnstile implícitamente y reiniciarlo al fallar, excluir token del fingerprint y excluir variables/estado local de Git. El mensaje de duplicado evita afirmar que el correo ya llegó.
+- Wrangler se actualizó de 4.39.0 a 4.172.1 por auditoría de vulnerabilidades; `npm audit` pasó de seis hallazgos altos en la dependencia anterior a cero en el audit completo actual.
+
+### Pruebas y métricas observadas
+
+- `npm run check`: cero errores/avisos/sugerencias. `npm run build`: build estático de seis rutas. `npm run test:unit`: 19/19. `npm run test:e2e -- --workers=1`: 22/22 Chromium, incluyendo links WhatsApp, selección de servicio, reintento estable, fallo de red/proveedor simulado, responsive, movimiento reducido, navegación, JS deshabilitado y revisión axe.
+- Responsive: sin overflow en 320, 360, 390, 768, 1024, 1440 px. axe WCAG 2.2 A/AA no detectó violaciones en cinco rutas y diálogo; esta prueba no es certificación. Consola sin errores; las cinco rutas no cargaron recursos externos. Build escaneado sin buzón/secretos/endpoint Resend.
+- `npx wrangler deploy --dry-run`: Wrangler 4.172.1 compiló 77 assets; Worker 9.99 KiB (3.18 KiB gzip); salida explícita previa al upload. No es deploy/publicación. `namespace_id=1001` es marcador local y debe revisarse/configurarse antes de usar una cuenta.
+- Lighthouse 13.7.0, Headless Chromium 158, `astro preview`, escritorio 1350×940 (RTT40/CPU×1), móvil Moto G Power 2022 412×823 DPR1.75 (RTT150/CPU×4), perfil temporal sin extensiones/background networking. Escritorio 100/100/100/66, LCP561 ms, TBT/CLS0. Móvil en dos corridas: Perf94 y 96, A11y100, BP100, SEO66, LCP2449/2240 ms, CLS0, TBT3/0 ms. Una corrida móvil queda bajo objetivo 95; repetida supera. SEO66 mantiene noindex. Total transferencia móvil +440 B vs MVP1.4 y las imágenes iguales (193254 B); escritorio imágenes iguales (140892 B). Diferencias dentro de la variación de laboratorio; no se atribuye causalidad.
+- Una ejecución Lighthouse contra `wrangler dev` dio Perf89/LCP2845 ms; documentada como diagnóstico no comparable al baseline `astro preview`, no presentada como resultado de producción.
+- Capturas generadas y revisadas: home desktop 1440, servicios móvil 390, diálogo empresarial desktop y móvil. Grabación Playwright `home-services.webm`. Los artefactos bajo `artifacts/` están excluidos del commit.
+- Firefox y WebKit no se instalaron ni ejecutaron; lector de pantalla manual no disponible. No se hizo envío real ni prueba de integración con Cloudflare/Resend.
+
+### Documentación y Notion
+
+- Actualizados: `DESIGN.md`, `README.md`, `docs/architecture.md`, `docs/adr/0004-contacto-propuesto.md` (sigue Propuesto), `docs/context/HANDOFF.md`, `docs/context/KNOWLEDGE.md`, `docs/requirements/MVP-01.md`, iconografía y `docs/testing/MVP-15.md`.
+- Notion se consultó antes de añadir notas factuales a PSYWEB-23, PSYWEB-3, PUB/web pública, UX/UI y seguridad/privacidad. Estados de tareas se conservan; PSYWEB-23 no se completa por falta de CRM, PSYWEB-3 sigue pendiente. ADR-004 global CRM/clínico quedó intacto.
+- El informe y sus limitaciones están en [`docs/testing/MVP-15.md`](docs/testing/MVP-15.md); capturas/JSON permanecen locales en `artifacts/mvp15/`.
+
+### Estado al cierre de la implementación
+
+- No hay servicio real de contacto activado, proveedor/dominio/secretos configurados o entorno de staging; Sites no se modificó. El sitio sigue en `noindex`.
+- Pendiente cliente/legal/operaciones: jurisdicción y responsable, finalidad/base legal, consentimiento y aviso, límites/campos, retención/borrado y derechos, DPA/transferencias, remitente verificado y tracking, proveedor y claves, namespace rate limit, número/canales WhatsApp y confirmación de datos profesionales. No activar live hasta cumplirlo.
+- Agente: un security engineer hizo revisión independiente read-only; agente principal integró/corrigió/verificó. Skills: context-retrieval, efficient-model-routing, architecture-decision-records, frontend-design, impeccable, api-design-principles, secrets-management, e2e-testing-patterns, wcag-audit-patterns, verification-before-completion y PDF. Serena se intentó; herramienta falló con TypeError y se navegó mediante `rg`/lecturas focalizadas. Herramientas verificadas: Context7, Notion, npm audit, Playwright/axe/Chromium, Lighthouse y Wrangler dry-run.
+- Git: commit local de cierre creado en `main` tras revisar el staging selectivo. Quedaron fuera documentos comerciales, recursos gráficos no seguidos y artefactos; se preservaron intactos. No se conectó remoto, no hubo push ni publicación.

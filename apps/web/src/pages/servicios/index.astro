@@ -2,7 +2,9 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ContactNote from '../../components/ContactNote.astro';
 import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
-import { pageMeta, serviceGroups, siteContent } from '../../content/site';
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import { whatsappHref } from '../../lib/contact-links';
+import { pageMeta, serviceGroups } from '../../content/site';
 import { responsiveImageSrcSet } from '../../utils/responsive-image';
 import '../../styles/services.css';
 
@@ -79,7 +81,7 @@ const schoolTopics = [
       <nav class="service-catalog-nav" aria-label="Categorías de servicios">
         <ul role="list">
           {categories.map(({ id, label }) => (
-            <li><a href={`#${id}`}>{label} <span aria-hidden="true">↓</span></a></li>
+            <li><a href={`#${id}`}>{label} <ArrowIcon direction="down" /></a></li>
           ))}
         </ul>
       </nav>
@@ -131,13 +133,13 @@ const schoolTopics = [
                   <div class="service-catalog-actions">
                     {id === 'empresariales' ? (
                       <>
-                        <a class="button button-small" href={`/servicios/${service.slug}/`} aria-label={`Ver detalle de ${service.title}`}>Ver detalle <span aria-hidden="true">→</span></a>
-                        <button class="button button-small button-outline js-open-contact" type="button" data-service={service.title} aria-label={`Contactar por ${service.title}`}>Contactar</button>
+                        <a class="button button-small" href={`/servicios/${service.slug}/`} aria-label={`Ver detalle de ${service.title}`}>Ver detalle <ArrowIcon /></a>
+                        <button class="button button-small button-outline js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title} aria-label={`Solicitar información sobre ${service.title}`}>Solicitar información</button>
                       </>
-                    ) : service.contact === 'email' ? (
-                      <p>Contacto por correo pendiente de habilitación.</p>
+                    ) : service.contact === 'whatsapp' ? (
+                      <a class="button button-small button-outline" href={whatsappHref(service.slug.endsWith('individual') ? 'acompanamiento-individual' : 'ninez-adolescencia')} aria-label={`Consultar por WhatsApp sobre ${service.title}`}>Consultar por WhatsApp</a>
                     ) : (
-                      <a class="button button-small button-outline" href={siteContent.contact.whatsapp} aria-label={`Consultar por WhatsApp sobre ${service.title}`}>Consultar por WhatsApp</a>
+                      <p>Canal de contacto directo pendiente de confirmación.</p>
                     )}
                   </div>
                 </div>

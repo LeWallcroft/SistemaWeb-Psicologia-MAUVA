@@ -25,8 +25,8 @@ export const serviceGroups = [
     image: '/images/apoyo-educativo.webp',
     imageAlt: 'Libros y material de estudio para actividades educativas.',
     services: [
-      { slug: 'especializados/platicas-gratuitas-escuelas', title: 'Pláticas gratuitas para escuelas', description: 'Sesiones presenciales gratuitas para comunidades escolares, con temas adaptables a sus intereses.', contact: 'email' },
-      { slug: 'especializados/clases-de-apoyo', title: 'Clases de apoyo psicopedagógico', description: 'Programa psicopedagógico para apoyar a tu pequeño en las materias donde presenta rezago escolar.', contact: 'whatsapp' },
+      { slug: 'especializados/platicas-gratuitas-escuelas', title: 'Pláticas gratuitas para escuelas', description: 'Sesiones presenciales gratuitas para comunidades escolares, con temas adaptables a sus intereses.', contact: 'pending' },
+      { slug: 'especializados/clases-de-apoyo', title: 'Clases de apoyo psicopedagógico', description: 'Programa psicopedagógico para apoyar a tu pequeño en las materias donde presenta rezago escolar.', contact: 'pending' },
     ],
   },
 ];
@@ -52,8 +52,6 @@ export const siteContent = {
   contact: {
     title: 'Conversemos sobre el siguiente paso',
     body: 'Conversemos sobre cómo podemos acompañarte.',
-    whatsapp: 'https://wa.me/528683930824',
-    whatsappNumber: '+52 868 393 0824',
   },
 };
 

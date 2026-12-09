@@ -1,5 +1,7 @@
 # HANDOFF — MVP-01 web pública
 
+> El estado operativo vigente está en «Cierre funcional MVP 1.5». Las notas anteriores son históricas y describen puntos previos.
+
 - **Raíz:** `F:\Proyectos\Pagina psicologia CRM`.
 - **Rama inicial:** `main`; repositorio local inicializado durante esta intervención. No se clonó ni conectó el remoto indicado; no se hizo push.
 - **Estado inicial:** carpeta sin proyecto ni `.git`, salvo `Stylo-skills/` con tres paquetes visuales. Las referencias se preservaron y quedaron fuera de Git por falta de licencia visible.
@@ -23,7 +25,7 @@
 - Se retiró Equipo y su ruta; navegación incluye Inicio y Nosotros. Sitemap local incluye Inicio/Servicios/Nosotros y la versión local conserva `noindex` y `Disallow: /`.
 - Se implementaron tres grupos y seis páginas: acompañamiento individual, niñez/adolescencia, consultoría NOM-035, talleres de bienestar y desarrollo de equipos, pláticas gratuitas para escuelas y clases de apoyo psicopedagógico.
 - La descripción gratuita de 35–45 minutos y los temas adolescentes aparecen únicamente en las pláticas escolares. El alcance de talleres empresariales está marcado pendiente.
-- Se añadió modal de contacto empresarial con servicio preseleccionado, campos visualmente presentes y deshabilitados. No hay formulario HTML, envío ni persistencia. Correo mostrado: `psiclauramuvalle@gmail.com`.
+- Se añadió un modal empresarial; en esa etapa sus campos estaban deshabilitados y sin envío ni persistencia. El valor autorizado del buzón se omite de la documentación y del HTML.
 - WhatsApp enlaza al número proporcionado en el flyer `(868) 393 0824`, normalizado como `+52 868 393 0824`; confirmar con cliente que la línea sigue activa y acepta WhatsApp.
 - No se publicó sello SEP ni se afirma acreditación/aval. Credenciales y cédulas siguen pendientes de evidencia; se requiere además validar permiso para reproducir el escudo nacional en medio digital.
 - Validación final: `npm run build` correcto (0 errores/avisos, 10 páginas estáticas); Playwright 16/16 aprobadas y axe sin infracciones automatizadas en las nueve rutas. Capturas revisadas en 390 y 1440 px. Lighthouse local de portada: P/A/BP 100/100/100, SEO 66 por noindex intencional; móvil LCP 1.5 s, escritorio LCP 0.4 s, CLS 0.
@@ -64,3 +66,20 @@
 - Lighthouse local: escritorio 100/100/100/66, LCP 429 ms; móvil 98/100/100/66, LCP 1,902 ms. TBT/CLS 0. La transferencia total de imágenes de portada bajó 66.9% escritorio y 54.6% móvil. SEO 66 conserva el `noindex` intencional.
 - Firefox/WebKit no estaban disponibles; no se instalaron. No se publicó versión nueva; Sites conserva los recursos anteriores, así que la medición remota no evalúa la optimización local.
 - Git: `main`, commit previo `3e63c16`. `origin` ya estaba configurado y en el mismo HEAD al inicio; no se consultó ni alteró. La solicitud autorizó commit local. Mantener fuera `docs/info/`, `Stylo-skills/`, artefactos, PDFs comerciales, HTML exportado y JPEGs no relacionados.
+
+## Cierre funcional MVP 1.5 — 2026-12-08
+
+- **Raíz y rama:** se trabajó exclusivamente en `F:\Proyectos\Pagina psicologia CRM`, `main`. Inicio de la sesión: `28a3fb4` (`perf: estabiliza web y optimiza imágenes`), árbol versionado limpio con artefactos y material comercial ya sin seguimiento; no se cambió de repo, no se hizo push ni se publicó.
+- **Arquitectura actual:** Astro 7.4.14 genera HTML estático; Worker TypeScript sirve Static Assets y enruta `/api/*` a `/api/consultas-empresariales`. Wrangler 4.172.1 de desarrollo; el audit registra 0 vulnerabilidades. El modo base es `disabled`; no hay secretos, cuenta Cloudflare, dominio o deployment configurados.
+- **Contacto:** formulario empresarial local con servicio preseleccionado, campos validados, estados de procesamiento/éxito simulado/error y preservación de entradas ante fallo. `npm run dev:contact` habilita solo mock localhost `example.test`, sin egress ni persistencia. Resend y Turnstile están implementados en la ruta live, pero inaccesibles en la configuración por defecto. `PSYWEB-23` se mantiene parcial y `PSYWEB-3` pendiente.
+- **WhatsApp:** enlaces y mensajes se centralizaron en `apps/web/src/lib/contact-links.ts`; se actualizaron textos para contacto general y acompañamiento. Consultoría/talleres siguen con formulario empresarial; pláticas y clases conservan contacto directo pendiente de confirmación comercial. No se envía mensaje automáticamente.
+- **Iconografía:** se sustituyeron flechas/cierre tipográficos por SVG de trazo propio; FAQ conserva signo CSS. Sin librería de iconos runtime ni logos de terceros.
+- **SEP:** inspección local de la constancia de situación profesional de dos páginas encontró una declaración de verificación por QR/portal oficial. No se validó externamente el QR ni el registro; no se publican persona, folio o cédula. El archivo de marca SEP incluye Escudo Nacional; al no haberse aportado autorización específica, se mantiene fuera del sitio y no se afirma aval.
+- **Validaciones finales:** `npm run check` 0 diagnósticos; `npm run build` generó seis rutas; unit 19/19; Playwright 22/22 en Chromium; axe sin infracciones automatizadas A/AA en cinco rutas y diálogo; responsive sin overflow en 320/360/390/768/1024/1440 px; navegación por teclado, tacto, movimiento reducido y contenido sin JS aprobados. `npm audit`: 0; `wrangler deploy --dry-run`: compiló 77 assets/Worker y terminó antes de subir.
+- **Lighthouse local:** Desktop 100/100/100/66, LCP 561 ms, TBT/CLS 0. Móvil, dos corridas: Performance 94 y 96, Accessibility/Best Practices 100, SEO 66, LCP 2,449 y 2,240 ms, CLS 0. Assets de imágenes iguales a MVP1.4; total +440 B. Ver `docs/testing/MVP-15.md`.
+- **Evidencia visual:** `artifacts/mvp15/after/` contiene home escritorio, servicios móvil y capturas del diálogo escritorio/móvil; el diálogo también se midió a 320 px. `artifacts/motion-evidence/home-services.webm` contiene recorrido. Los artefactos se mantienen locales y no entran a Git.
+- **Seguridad de integración:** Turnstile usa render implícito; el token se renueva tras errores y no altera la clave idempotente del payload. El modo mock remoto y MIME-prefix inválido se rechazan; rate limit corre antes de parsear. Una inspección independiente encontró esos fallos y el agente principal los corrigió; pruebas unitarias cubren los casos.
+- **Notion:** se consultó PSYWEB-23, PSYWEB-3, guía UX, privacidad y ADR-004 global. Se añadió una nota factual sin cambiar estados ni el ADR-004 global. PSYWEB-23 sigue pendiente/parcial y PSYWEB-3 pendiente.
+- **Commit local:** cierre MVP 1.5 registrado en `main` tras revisar los 30 archivos preparados y excluir datos privados, documentos comerciales, medios sueltos y artefactos. Permanecen archivos no seguidos fuera de este commit; no se borraron. No hubo push ni publicación.
+- **Precondiciones humanas:** jurisdicción, responsable/finalidad, campos/consentimiento/aviso, retención/borrado del Worker/Resend/buzón, dominio remitente y tracking, permisos/secretos, confirmación del número y canales WhatsApp especializados, y aprobación para cualquier mención profesional.
+- **No iniciar:** CRM, CMS, panel ni base de datos. No activar modo live, contactar el buzón, publicar ni hacer push remoto.

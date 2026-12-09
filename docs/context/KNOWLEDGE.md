@@ -28,6 +28,15 @@ El CRM futuro será comercial y de contacto mínimo; no almacenar diagnósticos,
 
 Notion es producto/planificación; el repositorio es la fuente de la arquitectura y del estado técnico. Las propuestas globales de Notion no se consideran ratificadas por implementar este MVP.
 
+## Cierre funcional MVP 1.5
+
+- [`docs/adr/0004-contacto-propuesto.md`](../adr/0004-contacto-propuesto.md): Worker same-origin + Static Assets, Resend/Turnstile propuestos, costes y requisitos de activación; continúa Propuesto. No confundir con el ADR-004 global de privacidad en Notion.
+- `worker/index.ts` y `wrangler.jsonc`: función de contacto, límite y estado base desactivado; no contienen secretos ni destinatario. `npm run dev:contact` hace prueba mock de loopback con fixtures `example.test`, sin egress ni almacenamiento.
+- `apps/web/src/lib/contact-links.ts`: número y mensajes por contexto; `apps/web/src/components/ArrowIcon.astro`, [`docs/design/ICONOGRAPHY.md`](../design/ICONOGRAPHY.md): iconos SVG/CSS sin biblioteca.
+- [`docs/testing/MVP-15.md`](../testing/MVP-15.md): endpoint, privacidad, pruebas, capturas y Lighthouse de esta intervención. Incluye comparación con MVP 1.4 y variación móvil.
+- La constancia de situación profesional local contiene datos identificatorios y una ruta oficial QR, pero no se hizo validación independiente. No guardar su nombre, folio, cédula ni PDF en fuentes públicas/Notion; no mostrar logo SEP porque incluye Escudo Nacional y no se documentó autorización específica.
+- No habilitar `CONTACT_MODE=live` hasta resolver PSYWEB-3, responsable/aviso, campos/finalidad, retención, dominio, secretos, Turnstile, rate limiting y revisión legal. El destinatario autorizado permanece solo como configuración privada externa; nunca en HTML, JS, tests o docs. PSYWEB-23 no está completo porque no se integra CRM.
+
 ## Evidencia de la actualización de cliente — 2026-12-08
 
 - `docs/info/Copia de Gestión del estrés y competencias interpersonales en el trabajo (1).pdf`: referencia entregada por cliente para paleta y tema empresarial; no acredita títulos ni afiliación institucional.

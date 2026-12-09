@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
 import { allServices } from '../../content/site';
 import { responsiveImageSrcSet } from '../../utils/responsive-image';
 import '../../styles/services.css';
@@ -26,10 +27,10 @@ const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11
   <section class="business-service-hero" aria-labelledby="business-service-heading">
     <div class="container business-service-hero-inner">
       <div class="business-service-intro">
-        <a class="text-link business-service-back" href="/servicios/#empresariales"><span aria-hidden="true">←</span> Servicios empresariales</a>
+        <a class="text-link business-service-back" href="/servicios/#empresariales"><ArrowIcon direction="back" /> Servicios empresariales</a>
         <h1 id="business-service-heading">{service.title}</h1>
         <p>{service.description}</p>
-        <button class="button js-open-contact" type="button" data-service={service.title}>Ver opciones de contacto</button>
+        <button class="button js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title}>Solicitar información</button>
       </div>
       <img
         class="business-service-photo"
@@ -84,8 +85,8 @@ const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11
 
     <aside class="business-service-contact" data-motion="reveal" id="contacto" aria-labelledby="business-service-contact-heading">
       <h2 id="business-service-contact-heading">Consulta para tu organización</h2>
-      <p>El contacto para organizaciones está pendiente de habilitación.</p>
-      <button class="button button-small button-outline js-open-contact" type="button" data-service={service.title}>Ver maqueta de solicitud</button>
+      <p>El formulario de solicitud está preparado; la recepción real sigue pausada hasta aprobar privacidad y operación.</p>
+      <button class="button button-small button-outline js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title}>Solicitar información</button>
     </aside>
   </div>
 
@@ -93,7 +94,7 @@ const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11
     <div class="container">
       <h2 id="business-service-related-heading">También para empresas</h2>
       {relatedServices.map((related) => (
-        <a class="business-service-related-link" href={`/servicios/${related.slug}/`}>{related.title} <span aria-hidden="true">→</span></a>
+        <a class="business-service-related-link" href={`/servicios/${related.slug}/`}>{related.title} <ArrowIcon /></a>
       ))}
     </div>
   </section>

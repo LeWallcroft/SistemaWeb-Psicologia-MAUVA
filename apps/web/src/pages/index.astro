@@ -1,6 +1,8 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ContactNote from '../components/ContactNote.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import { whatsappHref } from '../lib/contact-links';
 import { pageMeta, serviceGroups, siteContent } from '../content/site';
 import { responsiveImageSrcSet } from '../utils/responsive-image';
 
@@ -19,8 +21,8 @@ const homeServiceImages = [
         <h1>Escucharte es <span>el primer paso.</span></h1>
         <p class="hero-intro">{siteContent.home.intro} Atención cercana para personas, escuelas y organizaciones.</p>
         <div class="hero-actions">
-          <a class="button" href="/servicios/">Conocer servicios <span aria-hidden="true">↗</span></a>
-          <a class="button button-quiet" href={siteContent.contact.whatsapp}>Contactar por WhatsApp</a>
+          <a class="button" href="/servicios/">Conocer servicios <ArrowIcon direction="northeast" /></a>
+          <a class="button button-quiet" href={whatsappHref('general')}>Contactar por WhatsApp</a>
         </div>
         <p class="hero-footnote">Centro de Bienestar Psicológico y Apoyo Educativo MAUVA</p>
       </div>
@@ -60,7 +62,7 @@ const homeServiceImages = [
               decoding="async"
             />
             <span class="service-index" aria-hidden="true">0{index + 1}</span>
-            <div><h3>{group.title}</h3><p>{group.description}</p><a class="text-link" href={`/servicios/#${['acompanamiento', 'empresariales', 'especializados'][index]}`}>Ver servicios <span aria-hidden="true">↗</span></a></div>
+            <div><h3>{group.title}</h3><p>{group.description}</p><a class="text-link" href={`/servicios/#${['acompanamiento', 'empresariales', 'especializados'][index]}`}>Ver servicios <ArrowIcon direction="northeast" /></a></div>
           </article>
           );
         })}
@@ -80,7 +82,7 @@ const homeServiceImages = [
         loading="lazy"
         decoding="async"
       />
-      <div><p class="eyebrow">Nosotros</p><h2 id="about-heading">{siteContent.about.heading}</h2><p>{siteContent.about.body}</p><a class="text-link" href="/nosotros/">Conoce MAUVA <span aria-hidden="true">↗</span></a></div>
+      <div><p class="eyebrow">Nosotros</p><h2 id="about-heading">{siteContent.about.heading}</h2><p>{siteContent.about.body}</p><a class="text-link" href="/nosotros/">Conoce MAUVA <ArrowIcon direction="northeast" /></a></div>
     </div>
   </section>
 

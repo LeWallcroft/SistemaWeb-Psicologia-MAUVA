@@ -1,33 +1,147 @@
+---
+const localMock = import.meta.env.PUBLIC_CONTACT_MODE === 'mock';
+const privacyUrl = import.meta.env.PUBLIC_CONTACT_PRIVACY_URL;
+const termsUrl = import.meta.env.PUBLIC_CONTACT_TERMS_URL;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const liveEnabled = import.meta.env.PUBLIC_CONTACT_MODE === 'live' && Boolean(privacyUrl && termsUrl && turnstileSiteKey);
+const enabled = localMock || liveEnabled;
+---
+
 <dialog class="contact-dialog" aria-labelledby="dialog-heading">
   <div class="dialog-inner">
-    <button class="dialog-close" type="button" aria-label="Cerrar ventana">×</button>
+    <button class="dialog-close" type="button" aria-label="Cerrar ventana">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
     <p class="eyebrow">Contacto empresarial</p>
     <h2 id="dialog-heading">Solicitar información</h2>
     <p class="dialog-service">Servicio escogido: <strong data-selected-service></strong></p>
-    <p class="dialog-warning">Vista de diseño. Este formulario no envía ni almacena información. No introduzcas datos reales.</p>
-    <fieldset disabled>
-      <label>Empresa<input type="text" autocomplete="off" /></label>
-      <label>Nombre representante<input type="text" autocomplete="off" /></label>
-      <label>Correo corporativo<input type="email" autocomplete="off" /></label>
-      <label>Teléfono<input type="tel" autocomplete="off" /></label>
-      <label class="dialog-consent"><input type="checkbox" /> He leído y acepto los Términos y Condiciones y la Política de privacidad.</label>
-      <button class="button" type="button">Enviar solicitud</button>
-    </fieldset>
-    <p class="dialog-contact">El contacto por correo estará disponible cuando se complete su integración.</p>
+
+    {localMock ? (
+      <p class="dialog-warning">Prueba local únicamente. Usa datos sintéticos y un correo @example.test. No se envía ni almacena información.</p>
+    ) : liveEnabled ? (
+      <p class="dialog-warning">Comparte únicamente información sobre tu organización. No incluyas datos de salud ni de otras personas.</p>
+    ) : (
+      <p class="dialog-warning">El formulario está preparado; la recepción permanece pausada hasta aprobar el aviso de privacidad y completar la configuración del servicio.</p>
+    )}
+
+    <form class="business-contact-form" data-contact-mode={localMock ? 'mock' : liveEnabled ? 'live' : 'disabled'} novalidate>
+      <input type="hidden" name="service" />
+      <div class="form-trap" aria-hidden="true"><label>Deja este campo vacío<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <fieldset disabled={!enabled}>
+        <label>Nombre completo<input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
+        <label>Empresa o institución<input name="company" required minlength="2" maxlength="120" autocomplete="organization" /></label>
+        <label>Correo electrónico<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
+        <label>Teléfono <span>(opcional)</span><input name="phone" type="tel" maxlength="32" autocomplete="tel" /></label>
+        <label>Cuéntanos brevemente sobre la necesidad de tu organización <span>(opcional)</span><textarea name="message" rows="3" maxlength="500" aria-describedby="message-hint"></textarea></label>
+        <small id="message-hint">No incluyas datos personales de terceros, información de salud ni detalles de atención psicológica.</small>
+        {liveEnabled && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="enterprise_contact"></div>}
+        <label class="dialog-consent">
+          <input name="privacyAccepted" type="checkbox" required />
+          {localMock ? (
+            <span>Confirmo que usaré datos sintéticos solo para esta prueba local.</span>
+          ) : (
+            <span>He leído y acepto los <a href={termsUrl} target="_blank" rel="noopener noreferrer">Términos y Condiciones</a> y la <a href={privacyUrl} target="_blank" rel="noopener noreferrer">Política de privacidad</a>.</span>
+          )}
+        </label>
+        <button class="button" type="submit">Enviar solicitud</button>
+      </fieldset>
+      <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+    {!enabled && <p class="dialog-contact">Puedes cerrar esta ventana. El contacto empresarial se habilitará cuando MAUVA apruebe los requisitos de privacidad y operación.</p>}
   </div>
 </dialog>
+
+{liveEnabled && <script async defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>}
+
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('.contact-dialog');
   const selectedService = dialog?.querySelector<HTMLElement>('[data-selected-service]');
+  const form = dialog?.querySelector<HTMLFormElement>('.business-contact-form');
+  const serviceInput = form?.elements.namedItem('service') as HTMLInputElement | null;
+  const formStatus = form?.querySelector<HTMLElement>('.form-status');
+  let activeSubmissionId: string | null = null;
+  let activeFingerprint: string | null = null;
+
   document.querySelectorAll<HTMLButtonElement>('.js-open-contact').forEach((button) => {
     button.addEventListener('click', () => {
-      if (!dialog || !selectedService) return;
-      selectedService.textContent = button.dataset.service ?? '';
+      if (!dialog || !selectedService || !serviceInput) return;
+      serviceInput.value = button.dataset.service ?? '';
+      selectedService.textContent = button.dataset.serviceTitle ?? '';
+      if (formStatus) formStatus.textContent = '';
       dialog.showModal();
     });
   });
   dialog?.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !formStatus) return;
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const values = new FormData(form);
+    const turnstile = values.get('cf-turnstile-response');
+    const payloadWithoutId = {
+      service: values.get('service'),
+      name: values.get('name'),
+      company: values.get('company'),
+      email: values.get('email'),
+      phone: values.get('phone'),
+      message: values.get('message'),
+      privacyAccepted: values.get('privacyAccepted') === 'on',
+      website: values.get('website'),
+    };
+    const fingerprint = JSON.stringify(payloadWithoutId);
+    if (!activeSubmissionId || activeFingerprint !== fingerprint) {
+      activeSubmissionId = crypto.randomUUID();
+      activeFingerprint = fingerprint;
+    }
+    const turnstileToken = typeof turnstile === 'string' ? turnstile : '';
+    if (form.dataset.contactMode === 'live' && !turnstileToken) {
+      formStatus.textContent = 'Completa la comprobación anti-spam para continuar.';
+      return;
+    }
+    const payload = { ...payloadWithoutId, turnstileToken, submissionId: activeSubmissionId };
+
+    if (submitButton) submitButton.disabled = true;
+    formStatus.textContent = 'Enviando solicitud…';
+    try {
+      const result = await fetch('/api/consultas-empresariales', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await result.json() as { status?: string; mode?: string };
+      if (result.status === 202 && data.mode === 'local-mock') {
+        formStatus.textContent = 'Prueba validada localmente. No se envió a MAUVA ni se almacenó.';
+        form.reset();
+        activeSubmissionId = null;
+        activeFingerprint = null;
+      } else if (result.status === 202 && data.mode === 'provider-accepted') {
+        formStatus.textContent = 'El proveedor aceptó la solicitud. Esto no confirma que ya haya llegado al correo.';
+        form.reset();
+        activeSubmissionId = null;
+        activeFingerprint = null;
+      } else if (data.status === 'spam_check_failed') {
+        formStatus.textContent = 'No se pudo completar la comprobación anti-spam. Inténtalo de nuevo.';
+      } else if (data.status === 'duplicate_submission') {
+        formStatus.textContent = 'La solicitud está en proceso o el proveedor ya la aceptó. Evita reenviarla y revisa tu correo más tarde.';
+      } else if (data.status === 'rate_limited') {
+        formStatus.textContent = 'Se alcanzó el límite temporal de solicitudes. Espera un momento y vuelve a intentarlo.';
+      } else if (data.status === 'unavailable') {
+        formStatus.textContent = 'El formulario está temporalmente pausado. Tus datos permanecen en este dispositivo.';
+      } else {
+        formStatus.textContent = 'No se pudo enviar la solicitud. Revisa tus datos e inténtalo de nuevo.';
+      }
+      if (form.dataset.contactMode === 'live' && result.status !== 202) {
+        (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    } catch {
+      formStatus.textContent = 'No se pudo conectar con el servicio. Tus datos permanecen en este dispositivo; intenta más tarde.';
+      if (form.dataset.contactMode === 'live') (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 </script>

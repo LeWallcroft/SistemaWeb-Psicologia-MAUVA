@@ -13,7 +13,7 @@ Una presencia cercana y clara para acompañamiento psicológico, capacitación e
 - Usar WhatsApp para acompañamiento y apoyo escolar; correo para servicios empresariales.
 - Informar el alcance pendiente cuando MAUVA aún no ha confirmado detalles.
 - No presentar acreditaciones, cédulas ni vínculo oficial con SEP sin pruebas verificables y autorización de uso del escudo.
-- El diálogo empresarial es solo una maqueta: controles deshabilitados, sin formulario, envío ni almacenamiento.
+- El formulario empresarial se compila deshabilitado por defecto. El modo local de prueba acepta solo correos sintéticos `@example.test`, no genera llamadas externas y no guarda solicitudes. Modo live requiere enlaces de aviso aprobados, Turnstile y configuración privada del Worker.
 - Mantener HTML estático y semántico; JavaScript progresivo se limita al diálogo y a reveals por desplazamiento.
 
 ## Tokens de color
@@ -53,6 +53,12 @@ La paleta usa el violeta muestreado `#53409E` y lila claro aproximado `#E6E1F3` 
 ## Componentes y estados
 
 `SiteHeader`, `SiteFooter`, grupos de servicios, detalle de servicio, enlaces directos de contacto, `ServiceContactDialog`, preguntas nativas `details/summary`, avisos provisionales y página 404. Los controles de solicitud empresarial aparecen deshabilitados hasta que se definan aviso de privacidad, responsable y tratamiento de datos.
+
+El servicio de contacto ofrece estados de validación, procesamiento, aceptación del proveedor, fallo recuperable, rechazo anti-spam y servicio no disponible. El modo local indica expresamente que la solicitud fue simulada. El texto confirma aceptación del proveedor, no entrega en la bandeja de entrada. Turnstile usa renderizado compatible con el formulario estático; ante fallos recuperables renueva el token sin borrar los campos ni cambiar la clave de reintento. La recepción permanece deshabilitada en la compilación normal. La matriz de contactos y privacidad está en [`docs/adr/0004-contacto-propuesto.md`](docs/adr/0004-contacto-propuesto.md).
+
+## Iconografía
+
+Los indicadores de navegación usan SVG de trazo propio y coherente con la paleta MAUVA; el control de cierre también es SVG y el signo FAQ está dibujado con CSS. Las fotografías distinguen los seis servicios en su catálogo. No se carga una biblioteca de iconos en runtime ni se usa el Escudo SEP o un logotipo de WhatsApp como sello visual. Ver [`docs/design/ICONOGRAPHY.md`](docs/design/ICONOGRAPHY.md).
 
 ## Responsive y accesibilidad
 

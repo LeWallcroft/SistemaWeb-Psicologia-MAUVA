@@ -11,6 +11,7 @@ Entregar una web pública rápida, navegable y adaptable a móvil que explique e
 - Inicio, Nosotros, tres categorías de servicios, seis páginas de detalle, preguntas frecuentes, contacto directo por correo/WhatsApp, navegación, pie y página 404.
 - Maqueta del diálogo empresarial con servicio preseleccionado, controles deshabilitados y sin captura, transmisión o persistencia.
 - Contenido separado del marcado, con campos provisionales explícitos para la información pendiente.
+- MVP 1.5 añade únicamente una función serverless preparada para solicitudes empresariales; la configuración normal no recolecta ni transmite datos. El modo de prueba local acepta únicamente datos sintéticos y no es una vía de envío real.
 - Metadatos, Open Graph, robots, sitemap condicionado a una URL y permiso explícitos de indexación.
 - Diseño mobile-first, semántica HTML, teclado, foco visible, movimiento reducido y comprobaciones automatizadas.
 

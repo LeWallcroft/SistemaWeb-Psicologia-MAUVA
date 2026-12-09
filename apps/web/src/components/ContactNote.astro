@@ -1,5 +1,6 @@
 ---
 import { siteContent } from '../content/site';
+import { whatsappHref } from '../lib/contact-links';
 
 interface Props { emailOnly?: boolean }
 const { emailOnly = false } = Astro.props;
@@ -16,7 +17,7 @@ const { emailOnly = false } = Astro.props;
     <div class="contact-pending" aria-label="Canales de contacto">
       <p class="contact-channel-label">Canales de contacto</p>
       <p class="contact-email">Contacto empresarial pendiente de habilitación.</p>
-      {!emailOnly && <a class="button contact-whatsapp" href={siteContent.contact.whatsapp}>WhatsApp</a>}
+      {!emailOnly && <a class="button contact-whatsapp" href={whatsappHref('general')}>Escríbenos por WhatsApp</a>}
     </div>
   </div>
 </section>

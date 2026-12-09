@@ -306,17 +306,26 @@ h1 span { color: var(--color-brand); }
 .contact-dialog { width: min(38rem, calc(100% - 2rem)); max-height: min(90vh, 52rem); overflow: auto; padding: 0; border: 0; border-radius: 1rem; color: var(--color-ink); background: var(--color-paper); box-shadow: 0 24px 70px rgb(24 16 38 / 32%); }
 .contact-dialog::backdrop { background: rgb(32 23 46 / 62%); backdrop-filter: blur(3px); }
 .dialog-inner { position: relative; padding: clamp(1.25rem, 5vw, 2.5rem); }
-.dialog-close { position: absolute; top: 0.8rem; right: 0.8rem; width: 2.7rem; height: 2.7rem; border: 1px solid var(--color-line); border-radius: 50%; color: var(--color-ink); background: transparent; font-size: 1.5rem; cursor: pointer; }
+.dialog-close { position: absolute; top: 0.8rem; right: 0.8rem; width: 2.7rem; height: 2.7rem; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: 50%; color: var(--color-forest); background: transparent; cursor: pointer; transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease, transform var(--motion-fast) ease; }
+.dialog-close:hover { color: #fff; background: var(--color-forest); transform: rotate(5deg); }
 .dialog-inner h2 { padding-right: 2rem; font-size: 2rem; line-height: 1.15; }
 .dialog-service { padding: 0.8rem; background: var(--color-mist); border-radius: 0.6rem; }
 .dialog-warning { padding: 0.8rem; color: #392660; background: #eee8f7; border-radius: 0.6rem; font-size: 0.86rem; }
 .dialog-inner fieldset { display: grid; gap: 0.85rem; padding: 0; border: 0; }
 .dialog-inner label { display: grid; gap: 0.35rem; color: var(--color-muted); font-size: 0.86rem; }
-.dialog-inner input:not([type=checkbox]) { min-height: 2.8rem; width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--color-line); border-radius: 0.5rem; background: #f7f6f9; }
-.dialog-inner fieldset:disabled { opacity: 0.78; }
+.dialog-inner label span { color: var(--color-muted); font-weight: 400; }
+.dialog-inner input:not([type=checkbox]), .dialog-inner textarea { min-height: 2.8rem; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--color-line); border-radius: 0.5rem; color: var(--color-ink); background: var(--color-mist); font: inherit; }
+.dialog-inner textarea { min-height: 6rem; resize: vertical; }
+.dialog-inner input:focus-visible, .dialog-inner textarea:focus-visible { border-color: var(--color-brand); outline: 3px solid color-mix(in srgb, var(--color-focus), transparent 72%); outline-offset: 1px; }
+.dialog-inner fieldset:disabled { opacity: 0.8; }
 .dialog-inner .dialog-consent { grid-template-columns: auto 1fr; align-items: start; }
 .dialog-inner .dialog-consent input { margin-top: 0.25rem; }
 .dialog-inner fieldset button { justify-self: start; }
+.dialog-inner .dialog-consent a { color: var(--color-forest); text-underline-offset: .18em; }
+.dialog-inner small { color: var(--color-muted); font-size: .76rem; line-height: 1.5; }
+.form-status { min-height: 1.5em; margin: .8rem 0 0; color: var(--color-forest); font-weight: 700; }
+.form-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.business-contact-form fieldset:disabled button { color: #fff; background: var(--color-moss); border-color: var(--color-moss); cursor: not-allowed; }
 .dialog-contact { margin: 1.2rem 0 0; font-size: 0.86rem; }
 .dialog-contact a { color: var(--color-forest); }
 .button:active { transform: translateY(1px); }

@@ -12,7 +12,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4322 --strictPort',
+    command: 'npm run dev:contact',
     url: 'http://localhost:4322',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,

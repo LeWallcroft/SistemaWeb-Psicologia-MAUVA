@@ -18,7 +18,7 @@ Entregar una web pública rápida, navegable y adaptable a móvil que explique e
 ## Excluido
 
 - CMS, administración, CRM, autenticación, agenda/reservas reales, envío o almacenamiento de datos personales, analítica, cookies de marketing, historias clínicas, teleconsulta y pagos.
-- Testimonios, credenciales, cédulas, aval SEP, precios, estadísticas o resultados terapéuticos sin evidencia autorizada.
+- Testimonios, precios, estadísticas o resultados terapéuticos sin evidencia autorizada. Por decisión comercial, la web excluye logotipos/escudos SEP, titulaciones, cédulas, constancias, acreditaciones y afirmaciones de respaldo institucional; esto no elimina requisitos legales o verificaciones profesionales que resulten aplicables al negocio.
 - Aprobación final de identidad visual para producción. El nombre y logotipo MAUVA fueron entregados por la cliente y ya reemplazaron la identidad provisional inicial.
 
 ## Requisitos de aceptación
@@ -27,7 +27,7 @@ Entregar una web pública rápida, navegable y adaptable a móvil que explique e
 2. Los recorridos inicio → servicios y detalle → contacto son navegables por ratón y teclado.
 3. La web funciona sin JavaScript de cliente para contenido principal y controles esenciales.
 4. No se solicitan ni transmiten datos personales; la maqueta de formulario no se puede completar ni enviar.
-5. Los detalles empresariales incompletos se identifican como pendientes. Los datos aportados por cliente se distinguen de credenciales aún por validar.
+5. Los detalles empresariales incompletos se identifican como pendientes. La página Nosotros contiene misión, visión y valores oficiales centralizados; no presenta apartados de credenciales o acreditaciones institucionales.
 6. Las páginas tienen títulos, descripciones, jerarquía de encabezados, enlaces descriptivos y estados focus/hover/active.
 7. Los anchos 360, 390, 768, 1024 y 1440 px no presentan desplazamiento horizontal.
 8. El entorno local no indexa la web; robots/sitemap solo se abren cuando se configura explícitamente una URL pública y se activa `PUBLIC_INDEXABLE=true`.
@@ -36,4 +36,4 @@ Entregar una web pública rápida, navegable y adaptable a móvil que explique e
 
 ## Contenido por validar
 
-Credenciales/cédulas profesionales, permiso para reproducir escudo SEP, exactitud del número de WhatsApp del flyer, términos y aviso de privacidad, alcance/modalidad de talleres empresariales, disponibilidad de servicios y aprobación comercial de la interfaz.
+Exactitud del número de WhatsApp del flyer, términos y aviso de privacidad, alcance/modalidad de talleres empresariales, disponibilidad de servicios y aprobación comercial de la interfaz. Los requisitos legales y verificaciones profesionales aplicables al negocio deben determinarse aparte; no constituyen contenido público de acreditación.

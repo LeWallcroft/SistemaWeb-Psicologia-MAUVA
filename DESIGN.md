@@ -12,7 +12,7 @@ Una presencia cercana y clara para acompañamiento psicológico, capacitación e
 - Dar rutas claras hacia cada uno de los tres grupos de servicios y sus páginas de detalle.
 - Usar WhatsApp para acompañamiento y apoyo escolar; correo para servicios empresariales.
 - Informar el alcance pendiente cuando MAUVA aún no ha confirmado detalles.
-- No presentar acreditaciones, cédulas ni vínculo oficial con SEP sin pruebas verificables y autorización de uso del escudo.
+- El alcance comercial vigente excluye logotipos y escudos SEP, titulaciones, cédulas, constancias, acreditaciones y afirmaciones de respaldo institucional. Esta exclusión no sustituye verificaciones o requisitos legales que pudieran aplicar al negocio.
 - El formulario empresarial se compila deshabilitado por defecto. El modo local de prueba acepta solo correos sintéticos `@example.test`, no genera llamadas externas y no guarda solicitudes. Modo live requiere enlaces de aviso aprobados, Turnstile y configuración privada del Worker.
 - Mantener HTML estático y semántico; JavaScript progresivo se limita al diálogo y a reveals por desplazamiento.
 
@@ -42,7 +42,7 @@ La paleta usa el violeta muestreado `#53409E` y lila claro aproximado `#E6E1F3` 
 - Contenedor máximo 75 rem; espaciado basado en 4 px; esquinas entre 0.5 y 1.25 rem.
 - Hero editorial con fotografía ilustrativa; los grupos de servicio cambian de escala y alineación para crear ritmo. En móvil se apilan con leves sangrías alternas.
 - Logotipo oficial provisto por la cliente, mostrado en encabezado y pie sin alteración.
-- El sello SEP no se incluye.
+- No se presentan distintivos institucionales ni acreditaciones en la página Nosotros.
 
 ## Activos
 
@@ -59,6 +59,12 @@ El servicio de contacto ofrece estados de validación, procesamiento, aceptació
 ## Iconografía
 
 Los indicadores de navegación usan SVG de trazo propio y coherente con la paleta MAUVA; el control de cierre también es SVG y el signo FAQ está dibujado con CSS. Las fotografías distinguen los seis servicios en su catálogo. No se carga una biblioteca de iconos en runtime ni se usa el Escudo SEP o un logotipo de WhatsApp como sello visual. Ver [`docs/design/ICONOGRAPHY.md`](docs/design/ICONOGRAPHY.md).
+
+## Nosotros — identidad corporativa MVP 1.6
+
+Se conserva la presentación principal de MAUVA. La misión y la visión forman una composición editorial en dos columnas sobre lila de marca, separadas por una línea violeta sutil y con símbolos vectoriales propios. En móvil se apilan con divisores horizontales. Los cuatro valores se presentan en una cuadrícula editorial abierta sobre fondo claro; cada uno combina un SVG de trazo uniforme, nombre, frase institucional y descripción. No se usan tarjetas con sombras repetidas.
+
+Misión, visión y valores oficiales viven centralizados en `apps/web/src/content/site.ts`. Los reveals existentes admiten desfase escalonado, sin ocultar el contenido si JavaScript no se inicializa y sin desplazamiento con `prefers-reduced-motion`. El conjunto no requiere nuevas dependencias. El alcance comercial público excluye definitivamente logotipos/escudos SEP, titulaciones, cédulas, constancias, acreditaciones y afirmaciones de respaldo institucional; posibles obligaciones profesionales se evalúan por separado.
 
 ## Responsive y accesibilidad
 
@@ -79,3 +85,9 @@ El directorio agrupa acompañamiento, empresas y apoyo educativo en composicione
 Se preservan las imágenes fuente. Las 14 fotografías WebP activas tienen variantes 480w/768w; `srcset` y `sizes` eligen según ancho y densidad. El logotipo mantiene transparencia y fallback PNG con variantes PNG/WebP de 128/192 px. El hero conserva carga eager prioritaria (`fetchpriority="high"`); las imágenes bajo el primer viewport conservan carga diferida. La evidencia y tabla de tamaños está en [`docs/testing/MVP-14.md`](docs/testing/MVP-14.md).
 
 La validación responsiva incluye 320 px; el overflow de cabecera reportado antes no se reprodujo en el checkout actual. No se alteraron paleta, composición ni Motion Design System.
+
+## MVP 1.7 — contenido de servicios
+
+La página de Consultoría NOM-035 amplía el detalle existente con secciones editoriales de finalidad, factores, beneficios potenciales, alcance por tamaño de centro, proceso propuesto, FAQ y referencias oficiales. La foto, las listas y preguntas no convierten la página en una secuencia de tarjetas. Toda la información conserva violeta/lila/dorado, HTML semántico, animación de imagen reducida con `prefers-reduced-motion` y lectura sin JavaScript.
+
+Pláticas gratuitas para escuelas tiene una ruta de detalle propia y separada del catálogo de talleres empresariales. Usa fotografía escolar Pexels exclusiva, con derivados WebP responsivos, una cuadrícula editorial de temas y una llamada contextual de WhatsApp. El público, duración, modalidad y gratuidad describen solo las sesiones escolares; el enlace abre WhatsApp con un mensaje precargado, no envía nada automáticamente y el canal sigue pendiente de confirmación comercial. Ver [`docs/testing/MVP-17.md`](docs/testing/MVP-17.md) y [`docs/design-references/descargas/README.md`](docs/design-references/descargas/README.md).

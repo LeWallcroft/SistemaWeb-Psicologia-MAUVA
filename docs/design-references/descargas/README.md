@@ -14,6 +14,7 @@ Estos archivos se descargaron para comparar fotografía, ilustración y movimien
 | `ilustracion-learning.svg` | Ilustración vectorial educativa editable | Katerina Limpitsouni / unDraw | [unDraw — Learning](https://undraw.co/illustration/learning_qt7d) | [unDraw License](https://undraw.co/license) |
 | `animacion-flor.lottie` | Animación breve de flor | Michael Castleman | [LottieFiles — Free Flower Animation](https://lottiefiles.com/free-animation/flower-fOvINdPUoV) | [Lottie Simple License](https://lottiefiles.com/page/license) |
 | `animacion-apoyo-educativo.lottie` | Animación de educación infantil | Aniee | [LottieFiles — Kids online education](https://lottiefiles.com/free-animation/kids-online-education-Y64BINp29X) | [Lottie Simple License](https://lottiefiles.com/page/license) |
+| `platicas-escolares-pexels-original.jpg` | Foto ilustrativa de estudiantes en conversación de aula; fuente del hero de pláticas escolares | Jessica Olivella | [Pexels — foto 37829294](https://www.pexels.com/photo/students-in-a-classroom-engaged-in-learning-37829294/) | [Pexels License](https://www.pexels.com/license/); permite uso comercial, no sugiere patrocinio ni relación con la institución mostrada |
 
 ## Notas de uso
 
@@ -21,4 +22,5 @@ Estos archivos se descargaron para comparar fotografía, ilustración y movimien
 - Las fotos de interior son referencias genéricas; no presentarlas como la clínica real.
 - Usar cualquier movimiento solo si es pertinente, no intrusivo y respeta `prefers-reduced-motion`.
 - Para el logo y datos de MAUVA, usar los archivos del cliente en `docs/info/`; no modificar ni sustituir esos originales.
+- La foto escolar original se conserva en este directorio; sus derivados WebP (480, 768 y 1100 px) se sirven desde `apps/web/public/images/platicas-escolares*.webp`. No se usa en otra ruta.
 - Consultar las páginas de origen antes de una publicación, porque las licencias y condiciones pueden cambiar.

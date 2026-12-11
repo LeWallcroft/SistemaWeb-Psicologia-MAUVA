@@ -1,13 +1,43 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ContactNote from '../../components/ContactNote.astro';
+import AboutSymbol from '../../components/AboutSymbol.astro';
 import { pageMeta, siteContent } from '../../content/site';
 import { responsiveImageSrcSet } from '../../utils/responsive-image';
 ---
 
 <SiteLayout title={pageMeta.about.title} description={pageMeta.about.description}>
   <section class="page-hero"><div class="container page-hero-inner"><p class="eyebrow">Conoce MAUVA</p><h1>Nosotros</h1><p class="page-lead">Centro de Bienestar Psicológico y Apoyo Educativo.</p></div></section>
-  <section class="section about-section"><div class="container about-grid"><img src="/images/nosotros.webp" srcset={responsiveImageSrcSet('/images/nosotros.webp', 1100)} sizes="(max-width: 800px) calc(100vw - 2rem), 42vw" alt="Interior ilustrativo con mesa y silla; no representa una sede de MAUVA." width="1100" height="1311" loading="lazy" decoding="async" /><div><h2>{siteContent.about.heading}</h2><p>{siteContent.about.body}</p><p>Para información sobre titulaciones y cédulas profesionales, consulta directamente con MAUVA. Los datos verificables se añadirán cuando estén disponibles.</p></div></div></section>
-  <section class="credentials-note"><div class="container"><h2>Formación profesional</h2><p>La información documental de titulación y cédulas se encuentra pendiente de validación; esta página no implica certificación ni aval de una institución pública.</p></div></section>
+  <section class="section about-section"><div class="container about-grid"><img src="/images/nosotros.webp" srcset={responsiveImageSrcSet('/images/nosotros.webp', 1100)} sizes="(max-width: 800px) calc(100vw - 2rem), 42vw" alt="Interior ilustrativo con mesa y silla; no representa una sede de MAUVA." width="1100" height="1311" loading="eager" fetchpriority="high" decoding="async" /><div><h2>{siteContent.about.heading}</h2><p>{siteContent.about.body}</p></div></div></section>
+  <section class="section purpose-section" aria-labelledby="purpose-heading">
+    <div class="container">
+      <h2 class="purpose-heading" id="purpose-heading" data-motion="reveal">Nuestro propósito</h2>
+      <div class="purpose-grid">
+        <article class="purpose-item" data-motion="reveal" style="--motion-order: 0">
+          <AboutSymbol name="mission" />
+          <h3>Misión</h3>
+          <p>{siteContent.about.mission}</p>
+        </article>
+        <article class="purpose-item" data-motion="reveal" style="--motion-order: 1">
+          <AboutSymbol name="vision" />
+          <h3>Visión</h3>
+          <p>{siteContent.about.vision}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section values-section" aria-labelledby="values-heading">
+    <div class="container">
+      <h2 class="values-heading" id="values-heading" data-motion="reveal">Lo que nos guía</h2>
+      <div class="values-grid">
+        {siteContent.about.values.map((value, index) => (
+          <article class="value-item" data-motion="reveal" style={`--motion-order: ${index}`}>
+            <AboutSymbol name={value.icon} />
+            <div><h3>{value.name}</h3><p class="value-phrase">{value.phrase}</p><p>{value.description}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
   <ContactNote />
 </SiteLayout>

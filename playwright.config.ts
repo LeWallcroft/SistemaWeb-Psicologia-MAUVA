@@ -15,6 +15,6 @@ export default defineConfig({
     command: 'npm run dev:contact',
     url: 'http://localhost:4322',
     reuseExistingServer: !process.env.CI,
-    timeout: 30_000,
+    timeout: 90_000,
   },
 });

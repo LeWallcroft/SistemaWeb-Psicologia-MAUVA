@@ -3,8 +3,8 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import ContactNote from '../../components/ContactNote.astro';
 import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
-import { whatsappHref } from '../../lib/contact-links';
-import { pageMeta, serviceGroups } from '../../content/site';
+import { whatsappHref, type WhatsAppContext } from '../../lib/contact-links';
+import { pageMeta, schoolTalks, serviceGroups } from '../../content/site';
 import { responsiveImageSrcSet } from '../../utils/responsive-image';
 import '../../styles/services.css';
 
@@ -12,6 +12,12 @@ const categoryLabels: Record<string, string> = {
   acompanamiento: 'Acompañamiento',
   empresariales: 'Empresas',
   especializados: 'Apoyo educativo',
+};
+
+const whatsappContexts: Record<string, WhatsAppContext> = {
+  'acompanamiento/individual': 'acompanamiento-individual',
+  'acompanamiento/ninez-y-adolescencia': 'ninez-adolescencia',
+  'especializados/clases-de-apoyo': 'clases-apoyo',
 };
 
 const serviceImages: Record<string, { src: string; alt: string; width: number; height: number }> = {
@@ -57,18 +63,6 @@ const categories = serviceGroups.map((group) => {
   const id = group.services[0].slug.split('/')[0];
   return { ...group, id, label: categoryLabels[id] };
 });
-const schoolTopics = [
-  'Ansiedad y manejo emocional',
-  'Autoestima',
-  'Bullying y convivencia escolar',
-  'Educación emocional',
-  'Habilidades sociales',
-  'TDAH',
-  'TEA y neurodiversidad',
-  'Dificultades de aprendizaje',
-  'Duelo',
-  'Salud mental en adolescentes',
-];
 ---
 
 <SiteLayout title={pageMeta.services.title} description={pageMeta.services.description}>
@@ -115,20 +109,11 @@ const schoolTopics = [
                 <div class="service-catalog-card-body">
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-                  {service.slug === 'acompanamiento/ninez-y-adolescencia' && (
-                    <p>Consulta la disponibilidad y cómo pueden participar los familiares.</p>
-                  )}
                   {service.slug === 'especializados/platicas-gratuitas-escuelas' && (
-                    <>
-                      <p>Duran aproximadamente de 35 a 45 minutos. Podemos coordinar el tema y la fecha con tu escuela.</p>
-                      <details class="service-catalog-topics">
-                        <summary>Ver temas de las pláticas</summary>
-                        <ul>{schoolTopics.map((topic) => <li>{topic}</li>)}</ul>
-                      </details>
-                    </>
+                    <p>{schoolTalks.duration} · {schoolTalks.modality.toLowerCase()} · {schoolTalks.cost.toLowerCase()}.</p>
                   )}
                   {service.slug === 'especializados/clases-de-apoyo' && (
-                    <p>El material informativo menciona ciencias naturales, matemáticas, actividades creativas y lectoescritura para kínder y primaria. Consulta el alcance y la disponibilidad.</p>
+                    <p>Programa psicopedagógico de apoyo en ciencias naturales, matemáticas, actividades creativas y lectoescritura para kínder y primaria.</p>
                   )}
                   <div class="service-catalog-actions">
                     {id === 'empresariales' ? (
@@ -136,11 +121,14 @@ const schoolTopics = [
                         <a class="button button-small" href={`/servicios/${service.slug}/`} aria-label={`Ver detalle de ${service.title}`}>Ver detalle <ArrowIcon /></a>
                         <button class="button button-small button-outline js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title} aria-label={`Solicitar información sobre ${service.title}`}>Solicitar información</button>
                       </>
+                    ) : service.slug === 'especializados/platicas-gratuitas-escuelas' ? (
+                      <>
+                        <a class="button button-small" href={`/servicios/${service.slug}/`} aria-label={`Ver detalle de ${service.title}`}>Ver detalle <ArrowIcon /></a>
+                        <a class="button button-small button-outline" href={whatsappHref('platicas-escolares')} aria-label="Coordinar por WhatsApp sobre las pláticas escolares">Coordinar por WhatsApp</a>
+                      </>
                     ) : service.contact === 'whatsapp' ? (
-                      <a class="button button-small button-outline" href={whatsappHref(service.slug.endsWith('individual') ? 'acompanamiento-individual' : 'ninez-adolescencia')} aria-label={`Consultar por WhatsApp sobre ${service.title}`}>Consultar por WhatsApp</a>
-                    ) : (
-                      <p>Canal de contacto directo pendiente de confirmación.</p>
-                    )}
+                      <a class="button button-small button-outline" href={whatsappHref(whatsappContexts[service.slug])} aria-label={`${service.slug === 'especializados/clases-de-apoyo' ? 'Contactar' : 'Consultar'} por WhatsApp sobre ${service.title}`}>{service.slug === 'especializados/clases-de-apoyo' ? 'Contactar por WhatsApp' : 'Consultar por WhatsApp'}</a>
+                    ) : null}
                   </div>
                 </div>
               </li>

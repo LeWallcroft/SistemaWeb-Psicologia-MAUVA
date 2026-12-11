@@ -38,6 +38,27 @@ docker network inspect NOMBRE --format '{{.Name}} {{.Driver}} {{range .IPAM.Conf
 
 Inventariar puertos publicados con `docker ps` y `ss -lnt`. Revisar Caddy desde su despliegue y confirmar si corre como servicio del host o contenedor. Inspeccionar solo el bloque de dominio/upstream y mecanismo de headers; no volcar adaptaciones completas o variables secretas. Confirmar el puerto loopback previsto (18080) libre antes de cualquier cambio futuro.
 
+### Comprobación de Caddy
+
+Ejecutar solo el bloque que corresponda. Son consultas de estado/validación; no recargan ni reinician Caddy:
+
+Si es servicio del host:
+
+```sh
+systemctl show caddy -p LoadState -p ActiveState -p MainPID
+caddy version
+caddy validate --config /etc/caddy/Caddyfile
+```
+
+Si es contenedor, identificarlo con `docker ps` y usar su nombre local:
+
+```sh
+docker exec NOMBRE_CONTENEDOR caddy version
+docker exec NOMBRE_CONTENEDOR caddy validate --config /etc/caddy/Caddyfile
+```
+
+Si la validación falla porque la configuración vive en otra ruta, localizar la ruta sin imprimir el contenido completo y repetir `caddy validate --config RUTA`. En el archivo, el administrador debe revisar manualmente solo el sitio MAUVA (si ya existe), el destino de `reverse_proxy` y las reglas `header_up`/TLS. No usar `cat`, `docker inspect` sin formato ni `caddy adapt --pretty` para recolectar el archivo completo: puede contener dominios privados, rutas o valores sensibles. Al compartir resultados, informar solo si Caddy está activo, su versión, validación aprobada/fallida, si el upstream puede alcanzar el loopback 18080 y si el proxy reemplaza/sanea `X-Forwarded-*`; redactar hostnames, IPs, paths y directivas con valores secretos.
+
 ## Evaluación de coexistencia
 
 1. Comparar `nproc`, memoria disponible, espacio e inodos, consumo actual (`docker stats`) y reservas/límites de otros servicios.

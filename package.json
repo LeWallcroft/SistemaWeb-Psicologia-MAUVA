@@ -6,6 +6,10 @@
   "scripts": {
     "dev": "astro dev --root apps/web --host 127.0.0.1",
     "dev:contact": "node scripts/serve-local-contact.mjs",
+    "dev:api": "npm --prefix apps/api start",
+    "check:api": "npm --prefix apps/api run build",
+    "test:api": "npm --prefix apps/api test",
+    "docker:config": "docker compose config --quiet",
     "check": "astro check --root apps/web && tsc --noEmit",
     "build": "npm run check && astro build --root apps/web",
     "preview": "astro preview --root apps/web --host 127.0.0.1",
@@ -24,5 +28,13 @@
     "lighthouse": "13.7.0",
     "typescript": "5.9.3",
     "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "astro": {
+      "svgo": {
+        "css-select": "^7.0.0",
+        "css-what": "^8.1.0"
+      }
+    }
   }
 }

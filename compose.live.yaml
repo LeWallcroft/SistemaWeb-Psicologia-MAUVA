@@ -1,0 +1,26 @@
+services:
+  api:
+    environment:
+      CONTACT_MODE: live
+      CONTACT_TO_FILE: /run/secrets/contact_to
+      RESEND_FROM_FILE: /run/secrets/resend_from
+      RESEND_API_KEY_FILE: /run/secrets/resend_api_key
+      TURNSTILE_SECRET_FILE: /run/secrets/turnstile_secret
+      TURNSTILE_HOSTNAME: ${TURNSTILE_HOSTNAME:?Set the verified MAUVA hostname}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set the canonical HTTPS origin}
+      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:?Set audited proxy CIDRs}
+    secrets:
+      - contact_to
+      - resend_from
+      - resend_api_key
+      - turnstile_secret
+
+secrets:
+  contact_to:
+    file: ${MAUVA_SECRETS_DIR:-./.secrets}/contact_to
+  resend_from:
+    file: ${MAUVA_SECRETS_DIR:-./.secrets}/resend_from
+  resend_api_key:
+    file: ${MAUVA_SECRETS_DIR:-./.secrets}/resend_api_key
+  turnstile_secret:
+    file: ${MAUVA_SECRETS_DIR:-./.secrets}/turnstile_secret

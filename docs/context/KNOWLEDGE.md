@@ -1,5 +1,17 @@
 # KNOWLEDGE — Índice de fuentes del proyecto
 
+## Contacto Node/VPS — estado 2026-12-11
+
+- Decisión confirmada por cliente: VPS actual de NodeProx, dominio MAUVA independiente. No hay conexión ni modificación remota.
+- ADR local 0004 describe la propuesta Worker histórica; ADR 0005 registra el candidato VPS/Fastify. Ninguno altera el ADR-004 global de Notion.
+- Worker y Fastify consumen `packages/contact-core/index.ts`; API `POST /api/consultas-empresariales`; proveedores solo se contactan en `live`.
+- `CONTACT_MODE=disabled` predeterminado; mock local solo para `@example.test`. Compose live separado y montaje de secretos por archivo.
+- Topología candidata: Nginx en loopback 18080 -> API privada 3000; red privada web/API y egress API. `172.30.42.0/24` solo laboratorio; elegir CIDR libre tras auditoría y no publicar el puerto API.
+- Fastify confía únicamente en `TRUSTED_PROXY_CIDRS`. Validar cadena de XFF y CIDR real de proxy antes de activar limitación por IP.
+- Estabilización MVP 1.9: auditorías `npm audit`, `npm audit --omit=dev` y API dan 0. Fix anidado en Astro→SVGO: css-select 7.0.0 + css-what 8.1.0. Ver análisis y límites en [`docs/testing/MVP-19.md`](../testing/MVP-19.md).
+- Validados: API build, 8 tests API, 27 unitarios raíz, Playwright 26/26, Astro build de 7 rutas, Compose config/builds y smoke Compose mock (home 200, healthz 200, contacto 202). El stack/redes MAUVA se retiraron; contenedores NodeProx locales detenidos no se tocaron.
+- Pendiente: operador ejecuta auditoría VPS de solo lectura; determinar Caddy host/contenedor, capacidad, puertos, redes, TLS/DNS y dominio de Resend; obtener claves y aprobación legal. PSYWEB-3 y PSYWEB-23 siguen pendientes.
+
 ## Fuentes de producto autorizadas
 
 - Notion — [Fuente de verdad](https://app.notion.com/p/Plataforma-Integral-de-Psicolog-a-Fuente-de-Verdad-422e75fe742681c5b23afa07ee9ccebb): visión, alcance y principios de privacidad; documento no verificado, actualizado 2026-11-23 según Notion.
@@ -36,6 +48,22 @@ Notion es producto/planificación; el repositorio es la fuente de la arquitectur
 - [`docs/testing/MVP-15.md`](../testing/MVP-15.md): endpoint, privacidad, pruebas, capturas y Lighthouse de esta intervención. Incluye comparación con MVP 1.4 y variación móvil.
 - La constancia de situación profesional local contiene datos identificatorios y una ruta oficial QR, pero no se hizo validación independiente. No guardar su nombre, folio, cédula ni PDF en fuentes públicas/Notion; no mostrar logo SEP porque incluye Escudo Nacional y no se documentó autorización específica.
 - No habilitar `CONTACT_MODE=live` hasta resolver PSYWEB-3, responsable/aviso, campos/finalidad, retención, dominio, secretos, Turnstile, rate limiting y revisión legal. El destinatario autorizado permanece solo como configuración privada externa; nunca en HTML, JS, tests o docs. PSYWEB-23 no está completo porque no se integra CRM.
+
+## MVP 1.6 — identidad corporativa
+
+## MVP 1.7 — detalles de servicios y evaluación de contacto
+
+- Los detalles empresariales actuales siguen en `apps/web/src/pages/servicios/[...slug].astro`; la página de Pláticas escolares vive aparte en `apps/web/src/pages/servicios/especializados/platicas-gratuitas-escuelas.astro`.
+- Contenido centralizado: `schoolTalks` y `nom035Content` en `apps/web/src/content/site.ts`; mensaje contextual escolar en `apps/web/src/lib/contact-links.ts`.
+- La síntesis NOM-035 se verifica contra SIDOF, especialmente capítulos 5/7/8; no debe publicarse como dictamen o cumplimiento garantizado.
+- Evaluación y decisión abierta de proveedores: [`docs/testing/MVP-17.md`](../testing/MVP-17.md) y adenda en [`docs/adr/0004-contacto-propuesto.md`](../adr/0004-contacto-propuesto.md). ADR continúa Propuesto; la demo seguía sin cambiar al registrar inicialmente esta decisión; la publicación posterior está documentada más abajo.
+- Imagen escolar Pexels (Jessica Olivella, foto 37829294), original preservado y WebP responsivos en `apps/web/public/images/platicas-escolares*.webp`; licencia y procedencia en `docs/design-references/descargas/README.md`.
+- Validación final: build/check aprobados; unit 19/19; Playwright 26/26 en Chromium; axe sin violaciones automáticas en rutas auditadas; responsive 320–1440 sin overflow. Capturas, JSON Lighthouse y detalle están en [`docs/testing/MVP-17.md`](../testing/MVP-17.md) y `artifacts/mvp17/after/` (artefactos locales). El Lighthouse NOM escritorio quedó en Performance 91 por una tarea larga sin atribución; móvil 100. La lectura Lighthouse escolar falló durante captura y su repetición no llegó a FCP; resultado no concluyente. No marcar provider live ni PSYWEB-23 completo.
+- Después se publicó la demo existente en Sites, versión 4, para revisión: <https://mauva-psychology-demo.maroonpepper64.chatgpt.site/>. Conserva noindex/Disallow y formulario disabled; smoke remoto, source commit interno y límites están registrados en `docs/testing/MVP-17.md`. No se modificó el remoto GitHub del repo MAUVA.
+
+- La página Nosotros centraliza misión, visión y valores oficiales en `apps/web/src/content/site.ts`; los símbolos decorativos están en `apps/web/src/components/AboutSymbol.astro`.
+- El cliente descartó definitivamente la inclusión pública de logotipo/escudo SEP, titulaciones, cédulas, constancias, acreditaciones y afirmaciones de respaldo institucional. No presentar avisos de pendiente ni sustituirlo por otra sección de acreditaciones. La decisión no elimina requisitos legales aplicables al negocio.
+- Historial de decisiones previas: [`HANDOFF.md`](HANDOFF.md) y [`HISTORIAL_DESARROLLO_MAUVA.md`](../../HISTORIAL_DESARROLLO_MAUVA.md). Evidencia de validación MVP 1.6: [`docs/testing/MVP-16.md`](../testing/MVP-16.md).
 
 ## Evidencia de la actualización de cliente — 2026-12-08
 

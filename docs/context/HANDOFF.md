@@ -1,5 +1,24 @@
 # HANDOFF — MVP-01 web pública
 
+## Estabilización previa a auditoría VPS — MVP 1.9 — 2026-12-11
+
+- Se corrigió la rama Astro/SVGO/CSS con un override anidado (`css-select@7.0.0`, `css-what@8.1.0`), sin cambiar Astro 7.4.14. Las auditorías completas, producción y API ahora reportan 0 vulnerabilidades; build, tipos, 8 pruebas API, 27 unitarias y 26 E2E aprobaron.
+- Docker builds y Compose mock local aprobaron; salida sintética: home 200, health 200, contacto 202. API solo interna; web en `127.0.0.1:18080`. Stack y redes temporales MAUVA se eliminaron tras la prueba.
+- Se actualizaron exclusiones Git para información del cliente, referencias descargadas, artefactos y exportaciones. Los cambios acumulados se prepararon para commits locales temáticos, sin push ni reescritura remota.
+- No se accedió al VPS, no se auditó/alteró NodeProx o Caddy, no se activó Resend ni se recibió información real. MAUVA está lista para que el administrador inicie la auditoría remota de solo lectura, no para despliegue.
+- Procedimiento: [`docs/ops/vps-audit-readonly.md`](../ops/vps-audit-readonly.md). Evidencia: [`docs/testing/MVP-19.md`](../testing/MVP-19.md). PSYWEB-23 y PSYWEB-3 permanecen Pendientes.
+
+## Actualización arquitectura de contacto VPS — MVP 1.8 — 2026-12-11
+
+- Cliente confirmó hosting MAUVA en el VPS NodeProx con dominio independiente. No se hizo conexión remota, no se auditó capacidad, no se tocó NodeProx, Caddy ni DNS.
+- Rama `main`, HEAD inicial `c655ecd`, `origin/main` ahead 2; ya había cambios locales de intervenciones previas. Se preservaron; no commit/push.
+- Se extrajo `packages/contact-core/index.ts` y el Worker lo consume como alternativa. Se creó API Fastify 5 en `apps/api` con el mismo endpoint, modo disabled predeterminado, mock sintético local, Turnstile/Resend mockables, rate limit 5/min, healthcheck y errores sanitizados.
+- Se añadieron Dockerfiles, Nginx y Compose con red interna de web/API, egreso de API, API sin puerto host, límites y rotación. `compose.live.yaml` usa archivos secretos locales fuera de Git.
+- CIDR de laboratorio `172.30.42.0/24` no auditado; comprobar que no se solape. Caddy a `127.0.0.1:18080` solo aplica si corre en el host; si Caddy es contenedor, reevaluar conectividad/aislamiento.
+- Validaciones: API TypeScript y tests 8/8; tests unitarios raíz 27/27; Playwright 26/26; build Astro de 7 rutas; Docker config/builds aprobados. Compose local mock pasó: home 200, healthz ok, contacto sintético 202; se detuvo el stack y se retiraron sus redes. No se tocaron contenedores NodeProx detenidos. Lighthouse no se repitió porque la UI no cambió. El install de frontend reportó 4 vulnerabilidades moderadas existentes del lockfile raíz.
+- Live continúa bloqueado por privacidad (PSYWEB-3), dominio/remitente verificado, Turnstile, secretos y capacidad/VPS. PSYWEB-23 sigue pendiente por integración CRM.
+- Docs: `docs/adr/0005-contacto-vps-fastify.md`, `docs/ops/vps-audit-readonly.md`, `docs/testing/MVP-18.md`. Notion recibe nota append-only sin cambiar estados.
+
 > El estado operativo vigente está en «Cierre funcional MVP 1.5». Las notas anteriores son históricas y describen puntos previos.
 
 - **Raíz:** `F:\Proyectos\Pagina psicologia CRM`.
@@ -83,3 +102,46 @@
 - **Commit local:** cierre MVP 1.5 registrado en `main` tras revisar los 30 archivos preparados y excluir datos privados, documentos comerciales, medios sueltos y artefactos. Permanecen archivos no seguidos fuera de este commit; no se borraron. No hubo push ni publicación.
 - **Precondiciones humanas:** jurisdicción, responsable/finalidad, campos/consentimiento/aviso, retención/borrado del Worker/Resend/buzón, dominio remitente y tracking, permisos/secretos, confirmación del número y canales WhatsApp especializados, y aprobación para cualquier mención profesional.
 - **No iniciar:** CRM, CMS, panel ni base de datos. No activar modo live, contactar el buzón, publicar ni hacer push remoto.
+
+## Identidad corporativa MVP 1.6 — actualización vigente
+
+## Ampliación de servicios y contacto MVP 1.7 — 2026-12-09
+
+- Estado: intervención local implementada y validada antes de publicar la demo para revisión. No hubo operación de datos reales. Root `F:\Proyectos\Pagina psicologia CRM`, rama `main`, HEAD base al comenzar `c655ecd`; se conservaron las modificaciones y archivos no seguidos preexistentes del MVP 1.6.
+- El detalle NOM-035 explica finalidad, factores, beneficios potenciales, deberes diferenciados por tamaño, proceso de acompañamiento aprobado por el cliente, FAQ y fuentes oficiales. No promete cumplimiento, certificación o resultados.
+- La nueva ruta escolar `/servicios/especializados/platicas-gratuitas-escuelas/` utiliza contenido centralizado en `site.ts`, diez temas y atributos confirmados por cliente. El mensaje WhatsApp es contextual y aún requiere confirmación comercial.
+- Se agregó imagen Pexels única `platicas-escolares.webp` con srcset 480/768/1100; original y licencia/procedencia documentados en `docs/design-references/descargas/README.md`.
+- La evaluación de proveedores está en `docs/testing/MVP-17.md` y como adenda a ADR local 0004, todavía Propuesto. Web3Forms es candidato de baja fricción para staging, no selección aprobada. El Worker/Resend se conserva; mock local es la PoC, sin accesos externos ni almacenamiento.
+- Notion debe recibir nota factual en página web pública y requisitos PSYWEB-23/PSYWEB-3 sin alterar estado. Ninguna integración real se activa.
+- Validación: build y Astro/TypeScript sin diagnósticos; unit 19/19; E2E 26/26 Chromium; axe sin infracciones automatizadas en rutas auditadas; responsive sin overflow a 320/360/390/768/1024/1440; contenido/reduced-motion/JS deshabilitado comprobados. Lighthouse 13.7 / Chrome 158 en `astro preview`: NOM desktop 91/100/100/66 (LCP 330 ms, TBT 246 ms, CLS 0); móvil emulado 100/100/100/66 (LCP 1,298 ms, TBT 29 ms, CLS 0). Desktop registró tarea de 304 ms sin atribución; el dato se conserva como observación y no prueba regresión atribuible al código. SEO 66 refleja noindex.
+- Lighthouse de pláticas escolares no es concluyente: un JSON móvil de diagnóstico dio 80/100/100/66, TBT 880 ms y CLS 0, pero el proceso terminó al tomar la captura; la repetición no logró FCP. No atribuir la lectura a la aplicación hasta repetir en entorno estable. Los logs muestran style/layout alto y cero JavaScript cargado.
+- Capturas revisadas: `artifacts/mvp17/after/nom035-desktop.png`, `nom035-390.png`, `platicas-escolares-desktop.png`, `platicas-escolares-390.png`. Lighthouse JSON local bajo el mismo directorio; excluido del control de versiones.
+- E2E no realiza solicitudes a Web3Forms, Netlify, Formspree, Cloudflare ni Resend. Compatibilidad del formulario de Sites no comprobada; no se creó cuenta, proveedor ni access key. No se activó recepción real.
+- Pendientes del cliente: confirmar canal WhatsApp para pláticas escolares y revisar los datos de privacidad/operación del proveedor cuando se considere el live.
+
+### Publicación de demo para revisión — 2026-12-09
+
+- A petición del cliente se publicó el Site existente, versión 4: <https://mauva-psychology-demo.maroonpepper64.chatgpt.site/>. Se mantuvieron la audiencia pública y el slug.
+- Se recompiló la salida estática con el contacto deshabilitado. El buzón privado no aparece en el bundle y no se incluyó Worker/API de recepción. `noindex, nofollow` y `robots.txt` con `Disallow: /` se conservaron.
+- Smoke en línea: `/`, `/servicios/`, `/nosotros/`, detalle NOM-035, talleres, pláticas escolares y `/robots.txt` respondieron 200; `/equipo/` respondió 404. Contenido escolar y tramos de obligaciones NOM verificados en HTML servido.
+- Source commit `39ed14024757298a4dccc777a093eef45d9e8d29` corresponde al repositorio interno de Sites. El repo Git local MAUVA sigue en `main`, HEAD `c655ecd`; no hubo push a GitHub.
+- HTTP smoke verificado; no se hizo inspección visual remota tras el deploy. La apertura de la URL en el panel Codex quedó en cola.
+
+### Corrección de catálogo y copy — 2026-12-09
+
+- Se retiró el acordeón redundante “Ver temas de las pláticas” de la tarjeta escolar; los diez temas siguen en el detalle escolar. Se sustituyó “Propuestas gratuitas” por la descripción definitiva del servicio.
+- Se eliminaron textos que presentaban como pendientes de aprobación los talleres empresariales y el proceso de acompañamiento NOM-035. El formulario permanece correctamente desactivado mientras se resuelven los requisitos de privacidad y operación.
+- Demo actualizada a versión 6, misma URL y audiencia pública: <https://mauva-psychology-demo.maroonpepper64.chatgpt.site/>. Smoke HTTP final 200 para catálogo, detalles empresariales y `robots.txt`; `noindex`, `Disallow: /`, modo de formulario `disabled` y ausencia del buzón privado verificados.
+- Build y Astro/TypeScript: 0 errores, 0 warnings, 0 hints. E2E focalizado: 3/3; responsive: sin overflow en los viewports configurados. Una primera lectura HTTP recibió 500 temporal de Cloudflare; el reintento tras confirmar el despliegue respondió 200.
+- Commit `8bb60e7e9bd88b9ed8a9b92622dc0f68550ae9dc` pertenece al repositorio interno de Sites. No hubo push al remoto GitHub del proyecto. No se realizó revisión visual remota.
+
+### CTA de clases de apoyo — 2026-12-09
+
+- La tarjeta “Clases de apoyo psicopedagógico” ahora presenta “Contactar por WhatsApp”, usando el mensaje contextual ya centralizado para clases de apoyo. No se envía nada automáticamente.
+- Build aprobado y Playwright focalizado 2/2. En Sites quedó publicada la versión 7 en la misma URL; smoke HTTP 200 confirmó el CTA, destino y texto codificado. El formulario empresarial sigue desactivado, el correo privado está ausente y se conserva `noindex`.
+- Commit `658fdf15f74562205d51954360df5000922e3bc2` pertenece al repo interno de Sites. No se hizo push a GitHub ni se creó commit local.
+
+- Se conserva el diseño principal de Nosotros y se agregan misión/visión y los cuatro valores oficiales recibidos del cliente. El contenido estructurado se mantiene en `apps/web/src/content/site.ts`; iconos SVG coherentes en `apps/web/src/components/AboutSymbol.astro`.
+- Se retiró por decisión definitiva del cliente toda sección o mención pública de SEP, titulación, cédulas, constancias, acreditación o respaldo institucional. No mostrar mensaje pendiente ni sección sustituta. Los archivos originales del cliente permanecen intactos. Esta decisión comercial no descarta requisitos legales que apliquen al negocio.
+- Alcance limitado a Nosotros y documentación. Sin cambios a rutas de contacto, función Worker, Resend, Turnstile, WhatsApp, servicios, noindex o infraestructura; no se publica la demo.
+- Ver resultados y capturas en [`docs/testing/MVP-16.md`](../testing/MVP-16.md). Pendiente: revisión visual/comercial humana y resolver los requisitos de activación del formulario descritos en la sección MVP 1.5 anterior.

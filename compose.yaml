@@ -1,0 +1,82 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    image: mauva-web:local
+    ports:
+      - "127.0.0.1:${MAUVA_WEB_PORT:-18080}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      mauva_private:
+        ipv4_address: 172.30.42.10
+      mauva_frontdoor:
+    read_only: true
+    tmpfs:
+      - /tmp:uid=101,gid=101,mode=1777
+      - /var/cache/nginx:uid=101,gid=101,mode=0755
+      - /var/run:uid=101,gid=101,mode=0755
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+          pids: 100
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: mauva-contact-api:local
+    environment:
+      NODE_ENV: production
+      CONTACT_MODE: ${CONTACT_MODE:-disabled}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      HOST: 0.0.0.0
+      PORT: 3000
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-https://mauva.example}
+      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-172.30.42.10/32}
+    expose:
+      - "3000"
+    networks:
+      - mauva_private
+      - mauva_egress
+    read_only: true
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 192M
+          pids: 100
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+networks:
+  mauva_private:
+    name: mauva_private
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.30.42.0/24
+  mauva_egress:
+    name: mauva_egress
+  mauva_frontdoor:
+    name: mauva_frontdoor

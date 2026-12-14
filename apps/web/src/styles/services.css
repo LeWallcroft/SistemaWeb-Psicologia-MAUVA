@@ -3,6 +3,277 @@
   background: var(--color-mist);
 }
 
+.school-talks-hero {
+  overflow: clip;
+  background: var(--color-mist);
+}
+
+.school-talks-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-block: clamp(2.75rem, 6.5vw, 5.75rem);
+}
+
+.school-talks-intro h1 {
+  max-width: 12ch;
+  margin: 0 0 1rem;
+  color: var(--color-ink);
+  font-size: clamp(2.65rem, 5.7vw, 5.25rem);
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+}
+
+.school-talks-intro > p:not(.nom-section-kicker) {
+  max-width: 48ch;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.nom-section-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--color-forest);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.school-talks-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-block: 1.3rem 1.5rem;
+  color: var(--color-forest);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.school-talks-facts span + span::before {
+  margin-inline-end: 1rem;
+  color: var(--color-honey);
+  content: '•';
+}
+
+.school-talks-note {
+  max-width: 52ch;
+  margin-block: 0.6rem 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.school-talks-photo-wrap {
+  margin: 0;
+}
+
+.school-talks-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  background: var(--color-sage);
+  animation: business-image-enter var(--motion-emphasis) var(--ease-emphasis) both;
+}
+
+.school-talks-photo-wrap figcaption {
+  margin-block-start: 0.55rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.school-talks-content {
+  display: grid;
+  gap: clamp(3rem, 7vw, 6rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.school-talks-content h2,
+.nom-editorial-section h2,
+.nom-contact-strip h2 {
+  margin: 0 0 0.8rem;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.school-talks-content p,
+.nom-editorial-section p,
+.nom-contact-strip p {
+  color: var(--color-muted);
+}
+
+.school-talks-purpose {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  gap: 1rem clamp(2rem, 8vw, 8rem);
+  align-items: end;
+}
+
+.school-talks-purpose > .nom-section-kicker,
+.school-talks-purpose > h2,
+.school-talks-purpose > p { grid-column: 1; }
+.school-talks-purpose > h2 { max-width: 18ch; }
+.school-talks-purpose > p { max-width: 58ch; margin: 0; }
+
+.school-talks-audience {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  padding-inline-start: clamp(1.25rem, 3vw, 2rem);
+  border-inline-start: 3px solid var(--color-honey);
+}
+
+.school-talks-audience h3,
+.nom-process h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+}
+.school-talks-audience p { margin: 0; }
+
+.school-talks-topics {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 7vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-block: 1px solid var(--color-line);
+}
+.school-talks-topics-intro h2 { max-width: 15ch; }
+.school-talks-topics-intro p:last-child { max-width: 42ch; }
+.school-talks-topics ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: school-topic;
+}
+.school-talks-topics li {
+  min-height: 3.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.3rem;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-ink);
+  counter-increment: school-topic;
+}
+.school-talks-topics li::before {
+  color: var(--color-forest);
+  content: counter(school-topic, decimal-leading-zero);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.school-talks-coordination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  background: var(--color-sage);
+  border-radius: var(--radius-card);
+}
+.school-talks-coordination > div { max-width: 56ch; }
+.school-talks-coordination p:last-child { margin-bottom: 0; }
+
+.nom-editorial-section { margin-block-start: clamp(2.4rem, 5vw, 4rem); }
+.nom-editorial-section > p { max-width: 70ch; }
+.nom-factors {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-block: 1px solid var(--color-line);
+}
+.nom-factors > div > p:last-child { max-width: 38ch; }
+.nom-factors ul,
+.nom-benefits { margin: 0; padding-inline-start: 1.25rem; color: var(--color-muted); }
+.nom-factors li,
+.nom-benefits li { padding-block: 0.35rem; }
+.nom-scope { padding-block: clamp(1rem, 3vw, 2rem); }
+.nom-scope .business-service-requirements { margin-top: 1.5rem; }
+.nom-scope .business-service-requirements dt { color: var(--color-forest); font-weight: 700; }
+.nom-proposal-note {
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--color-honey);
+}
+.nom-process ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nom-step;
+}
+.nom-process li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-line);
+  counter-increment: nom-step;
+}
+.nom-process li::before {
+  display: block;
+  margin-block-end: 0.5rem;
+  color: var(--color-honey);
+  content: counter(nom-step, decimal-leading-zero);
+  font-weight: 700;
+}
+.nom-process li p { margin-bottom: 0; }
+.nom-faq details { border-bottom: 1px solid var(--color-line); }
+.nom-faq summary {
+  min-height: 3.4rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--color-forest);
+  font-weight: 700;
+}
+.nom-faq details p { max-width: 68ch; }
+.nom-contact-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block: 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--color-mist);
+  border-radius: var(--radius-card);
+}
+.nom-contact-strip h2 { font-size: clamp(1.35rem, 2.4vw, 2rem); }
+.nom-contact-strip p { margin-bottom: 0; }
+.nom-sources { margin-block-start: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--color-line); }
+.nom-sources h2 { font-size: 1.2rem; }
+.nom-sources ul { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 0; padding: 0; list-style: none; }
+.nom-sources p { margin-block: 1rem 0; color: var(--color-muted); font-size: 0.85rem; }
+
+@media (max-width: 800px) {
+  .school-talks-hero-inner,
+  .school-talks-topics,
+  .nom-factors { grid-template-columns: minmax(0, 1fr); }
+  .school-talks-purpose { grid-template-columns: minmax(0, 1fr); }
+  .school-talks-purpose > *,
+  .school-talks-audience { grid-column: 1; grid-row: auto; }
+  .school-talks-audience { margin-block-start: 0.75rem; }
+  .school-talks-photo-wrap { order: -1; }
+}
+
+@media (max-width: 520px) {
+  .school-talks-facts { gap: 0.45rem 0.6rem; font-size: 0.8rem; }
+  .school-talks-facts span + span::before { margin-inline-end: 0.6rem; }
+  .school-talks-topics ol,
+  .nom-process ol { grid-template-columns: minmax(0, 1fr); }
+  .school-talks-coordination,
+  .nom-contact-strip { align-items: flex-start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-talks-photo { animation: none; }
+}
+
 .service-catalog-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.55fr);

@@ -1,0 +1,7 @@
+# Integrate this site only after reviewing the existing Caddy network mode.
+mauva.nodeprox.org {
+    # Required private file: basic_auth { USER HASH }. Missing file fails closed.
+    import /etc/mauva-caddy/staging-auth.caddy
+    reverse_proxy mauva-staging-web:8080
+    header X-Robots-Tag "noindex, nofollow"
+}

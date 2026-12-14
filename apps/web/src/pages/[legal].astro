@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LegalDocumentContent from '../components/LegalDocumentContent.astro';
+import { legalDocuments } from '../content/legal';
+export function getStaticPaths() {
+  return legalDocuments.map((document) => ({ params: { legal: document.slug }, props: { document } }));
+}
+const { document } = Astro.props;
+---
+<SiteLayout title={`${document.title} | MAUVA`} description={document.intro}>
+  <article class="container legal-page">
+    <p class="eyebrow">MAUVA · Transparencia y confianza</p>
+    <h1>{document.title}</h1>
+    <LegalDocumentContent document={document} />
+  </article>
+</SiteLayout>

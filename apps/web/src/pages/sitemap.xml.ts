@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { allServices } from '../content/site';
 
-const paths = ['/', '/servicios/', '/nosotros/', ...allServices.filter((service) => service.slug.startsWith('empresariales/')).map((service) => `/servicios/${service.slug}/`)];
+const paths = ['/', '/servicios/', '/nosotros/', '/privacidad/', '/terminos/', ...allServices.filter((service) => service.slug.startsWith('empresariales/')).map((service) => `/servicios/${service.slug}/`)];
 const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true' && Boolean(import.meta.env.SITE);
 
 export const GET: APIRoute = ({ site }) => {

@@ -1,0 +1,20 @@
+---
+import { legalContact, type LegalDocument } from '../content/legal';
+import { whatsappHref } from '../lib/contact-links';
+interface Props { document: LegalDocument; prefix?: string }
+const { document, prefix = '' } = Astro.props;
+const base = `${prefix}${document.slug}`;
+---
+<p class="legal-intro">{document.intro}</p>
+<p class="legal-version">Versión {legalContact.version} · México</p>
+<nav class="legal-index" aria-label={`Contenido de ${document.title}`}>
+  {document.sections.map((section, index) => <a href={`#${base}-${index}`}>{section.title}</a>)}
+</nav>
+<div class="legal-sections">
+  {document.sections.map((section, index) => <section aria-labelledby={`${base}-${index}`}>
+    <h2 id={`${base}-${index}`}>{section.title}</h2>
+    {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </section>)}
+</div>
+<a class="button button-small" href={whatsappHref('privacy')}>Consultar sobre privacidad y atención</a>
+<p class="legal-sources">Referencias oficiales: <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf">Ley de protección de datos personales de particulares</a> y <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPC.pdf">Ley Federal de Protección al Consumidor</a>.</p>

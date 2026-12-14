@@ -1,0 +1,8 @@
+services:
+  web:
+    image: ${MAUVA_WEB_IMAGE:?Use a verified web image digest}
+    pull_policy: always
+
+  api:
+    image: ${MAUVA_API_IMAGE:?Use a verified API image digest}
+    pull_policy: always

@@ -1,0 +1,4 @@
+# Enable required CODEOWNERS review in the repository ruleset before activating publishing.
+/.github/ @LeWallcroft
+/scripts/deploy/ @LeWallcroft
+/compose*.yaml @LeWallcroft

@@ -4,6 +4,7 @@ import '../styles/site.css';
 import ProvisionalNotice from '../components/ProvisionalNotice.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import LegalDialogs from '../components/LegalDialogs.astro';
 
 interface Props {
   title: string;
@@ -37,6 +38,7 @@ const canonical = shouldIndex ? new URL(Astro.url.pathname, Astro.site).href : u
       <slot />
     </main>
     <SiteFooter />
+    <LegalDialogs />
     <script>
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const revealTargets = document.querySelectorAll<HTMLElement>('[data-motion="reveal"]');

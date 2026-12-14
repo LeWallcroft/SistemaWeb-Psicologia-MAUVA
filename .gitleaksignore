@@ -1,0 +1,3 @@
+# Reviewed false positive: CSS motion prose in DESIGN.md, not a credential.
+# Exact historical commit only; no rule/path-wide suppression.
+1c51da3dd16dda6670de273be4baf087c3fb890e:DESIGN.md:generic-api-key:100

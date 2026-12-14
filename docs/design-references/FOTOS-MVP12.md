@@ -18,3 +18,5 @@ Imágenes de Pexels optimizadas localmente a WebP; son ilustrativas y no represe
 | clases-servicio.webp | [5088179](https://www.pexels.com/photo/little-girl-doing-her-homework-5088179/) | olia danilevich |
 
 Las dos fotos anteriores de la portada se registran en `descargas/README.md`.
+
+Verificación de licencia: se revisó la página oficial de Pexels el 2026-12-08. La licencia permite el uso y edición en sitios web sin atribución obligatoria. Prohíbe sugerir aval de las personas/marcas representadas y redistribuir las fotos como catálogo o plataforma de stock. Las imágenes aquí se usan solo como ilustraciones contextuales; confirmar su selección antes de publicación comercial final.

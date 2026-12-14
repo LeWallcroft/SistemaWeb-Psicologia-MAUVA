@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import ArrowIcon from '../../../components/ArrowIcon.astro';
+import { allServices, schoolTalks } from '../../../content/site';
+import { whatsappHref } from '../../../lib/contact-links';
+import { responsiveImageSrcSet } from '../../../utils/responsive-image';
+import '../../../styles/services.css';
+
+const service = allServices.find((item) => item.slug === 'especializados/platicas-gratuitas-escuelas')!;
+const photo = { src: '/images/platicas-escolares.webp', width: 1100, height: 733 };
+---
+
+<SiteLayout title={`${service.title} | MAUVA`} description={schoolTalks.introduction}>
+  <section class="school-talks-hero" aria-labelledby="school-talks-heading">
+    <div class="container school-talks-hero-inner">
+      <div class="school-talks-intro">
+        <a class="text-link business-service-back" href="/servicios/#especializados"><ArrowIcon direction="back" /> Servicios especializados</a>
+        <p class="nom-section-kicker">Para comunidades escolares</p>
+        <h1 id="school-talks-heading">Pláticas gratuitas para escuelas</h1>
+        <p>{schoolTalks.introduction}</p>
+        <div class="school-talks-facts" aria-label="Características del servicio">
+          <span>{schoolTalks.duration}</span><span>{schoolTalks.modality}</span><span>{schoolTalks.cost}</span>
+        </div>
+        <a class="button" href={whatsappHref('platicas-escolares')} aria-label="Coordinar por WhatsApp sobre las pláticas escolares">Coordinar por WhatsApp</a>
+
+      </div>
+      <figure class="school-talks-photo-wrap">
+        <img class="school-talks-photo" src={photo.src} srcset={responsiveImageSrcSet(photo.src, photo.width)} sizes="(max-width: 800px) calc(100vw - 2rem), 45vw" alt="Estudiantes participan en una conversación dentro de un aula." width={photo.width} height={photo.height} fetchpriority="high" decoding="async" />
+
+      </figure>
+    </div>
+  </section>
+
+  <main class="container school-talks-content">
+    <section class="school-talks-purpose" data-motion="reveal" aria-labelledby="school-purpose-heading">
+      <p class="nom-section-kicker">Una conversación para aprender en comunidad</p>
+      <h2 id="school-purpose-heading">Un espacio breve, dinámico y cercano</h2>
+      <p>{schoolTalks.purpose} Las sesiones comparten información y herramientas relacionadas con bienestar emocional, convivencia y desarrollo adolescente; no son tratamientos clínicos.</p>
+      <div class="school-talks-audience"><h3>¿A quiénes se dirige?</h3><p>{schoolTalks.audience}</p></div>
+    </section>
+
+    <section class="school-talks-topics" aria-labelledby="school-topics-heading">
+      <div class="school-talks-topics-intro">
+        <p class="nom-section-kicker">Temas adaptables a cada institución</p>
+        <h2 id="school-topics-heading">Elegimos el tema junto con tu comunidad</h2>
+        <p>Estos son algunos de los temas disponibles para conversar con la institución:</p>
+      </div>
+      <ol>{schoolTalks.topics.map((topic) => <li>{topic}</li>)}</ol>
+    </section>
+
+    <section class="school-talks-coordination" aria-labelledby="school-coordination-heading">
+      <div><p class="nom-section-kicker">Coordinación</p><h2 id="school-coordination-heading">Revisemos una fecha para tu escuela</h2><p>{schoolTalks.coordination}</p><p>La sesión es presencial, gratuita y dura aproximadamente de 35 a 45 minutos.</p></div>
+      <a class="button button-outline" href={whatsappHref('platicas-escolares')} aria-label="Hablar por WhatsApp sobre las pláticas escolares">Hablar por WhatsApp</a>
+    </section>
+  </main>
+</SiteLayout>

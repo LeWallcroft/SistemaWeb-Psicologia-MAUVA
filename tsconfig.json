@@ -5,9 +5,10 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node"],
     "skipLibCheck": true
   },
   "include": ["playwright.config.ts", "tests/**/*.ts"],
-  "exclude": ["node_modules", "playwright-report", "test-results", "apps/web/dist"]
+  "exclude": ["node_modules", "playwright-report", "test-results", "apps/web/dist", "tests/api-contact.test.ts"]
 }

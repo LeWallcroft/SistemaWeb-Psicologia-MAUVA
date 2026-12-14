@@ -1,0 +1,42 @@
+---
+import { legalDocuments } from '../content/legal';
+import LegalDocumentContent from './LegalDocumentContent.astro';
+---
+{legalDocuments.map((document) => <dialog class="legal-dialog" data-legal-document={document.slug} aria-labelledby={`legal-title-${document.slug}`}>
+  <div class="legal-dialog-heading">
+    <p class="eyebrow">MAUVA · Información para ti</p>
+    <h2 id={`legal-title-${document.slug}`} tabindex="-1">{document.title}</h2>
+    <button class="legal-close" type="button" aria-label={`Cerrar ${document.title}`}>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+  </div>
+  <div class="legal-dialog-body"><LegalDocumentContent document={document} prefix="modal-" /></div>
+  <div class="legal-dialog-footer"><a href={`/${document.slug}/`}>Leer en página completa</a><button class="button button-small legal-close" type="button">Volver</button></div>
+</dialog>)}
+<script>
+  const openers = new WeakMap<HTMLDialogElement, HTMLElement>();
+  document.querySelectorAll<HTMLAnchorElement>('a[data-legal-link]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const dialog = document.querySelector<HTMLDialogElement>(`.legal-dialog[data-legal-document="${link.dataset.legalLink}"]`);
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      openers.set(dialog, link);
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      dialog.querySelector<HTMLElement>('h2')?.focus();
+    });
+  });
+  document.querySelectorAll<HTMLDialogElement>('.legal-dialog').forEach((dialog) => {
+    dialog.querySelectorAll('.legal-close').forEach((button) => button.addEventListener('click', () => dialog.close()));
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => openers.get(dialog)?.focus());
+    dialog.querySelectorAll<HTMLAnchorElement>('.legal-index a').forEach((link) => link.addEventListener('click', (event) => {
+      const id = link.hash.slice(1);
+      const target = Array.from(dialog.querySelectorAll<HTMLElement>('[id]')).find((node) => node.id === id);
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }));
+  });
+</script>

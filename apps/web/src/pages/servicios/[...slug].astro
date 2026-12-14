@@ -1,7 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ServiceContactDialog from '../../components/ServiceContactDialog.astro';
-import { allServices } from '../../content/site';
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import { allServices, nom035Content } from '../../content/site';
+import { responsiveImageSrcSet } from '../../utils/responsive-image';
 import '../../styles/services.css';
 
 export function getStaticPaths() {
@@ -16,21 +18,30 @@ export function getStaticPaths() {
 const { service, relatedServices } = Astro.props;
 const isNom = service.slug === 'empresariales/consultoria-nom-035';
 const photo = isNom
-  ? { src: '/images/detalle-nom.webp', alt: 'Una persona presenta información a un equipo reunido en una sala.', height: 733 }
-  : { src: '/images/detalle-talleres.webp', alt: 'Personas sentadas en una sala de capacitación, mirando hacia el frente.', height: 1650 };
-const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11_C.html';
+  ? { src: '/images/detalle-nom.webp', alt: 'Una persona presenta información a un equipo reunido en una sala.', width: 1100, height: 733 }
+  : { src: '/images/detalle-talleres.webp', alt: 'Personas sentadas en una sala de capacitación, mirando hacia el frente.', width: 1100, height: 1650 };
+const officialNom = 'https://sidof.segob.gob.mx/notas/docFuente/5541828';
 ---
 
 <SiteLayout title={`${service.title} | MAUVA`} description={service.description}>
   <section class="business-service-hero" aria-labelledby="business-service-heading">
     <div class="container business-service-hero-inner">
       <div class="business-service-intro">
-        <a class="text-link business-service-back" href="/servicios/#empresariales"><span aria-hidden="true">←</span> Servicios empresariales</a>
+        <a class="text-link business-service-back" href="/servicios/#empresariales"><ArrowIcon direction="back" /> Servicios empresariales</a>
         <h1 id="business-service-heading">{service.title}</h1>
         <p>{service.description}</p>
-        <button class="button js-open-contact" type="button" data-service={service.title}>Ver opciones de contacto</button>
+        <button class="button js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title}>Solicitar información</button>
       </div>
-      <img class="business-service-photo" src={photo.src} alt={photo.alt} width="1100" height={photo.height} decoding="async" />
+      <img
+        class="business-service-photo"
+        src={photo.src}
+        srcset={responsiveImageSrcSet(photo.src, photo.width)}
+        sizes="(max-width: 800px) calc(100vw - 2rem), 42vw"
+        alt={photo.alt}
+        width={photo.width}
+        height={photo.height}
+        decoding="async"
+      />
     </div>
   </section>
 
@@ -38,44 +49,75 @@ const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11
     <section class="business-service-content" data-motion="reveal" aria-labelledby="business-service-content-heading">
       {isNom ? (
         <>
-          <h2 id="business-service-content-heading">¿Qué establece la NOM-035?</h2>
-          <p>La NOM-035-STPS-2018 establece medidas para prevenir los factores de riesgo psicosocial y promover un entorno organizacional favorable. Aplica a los centros de trabajo en México, con obligaciones que varían según el número de personas trabajadoras.</p>
+          <h2 id="business-service-content-heading">¿Qué es la NOM-035-STPS-2018?</h2>
+          <p>{nom035Content.introduction}</p>
+          <section class="nom-editorial-section" aria-labelledby="nom-purpose-heading">
+            <h2 id="nom-purpose-heading">Finalidad y alcance</h2>
+            <p>{nom035Content.purpose}</p>
+          </section>
+          <section class="nom-editorial-section nom-factors" aria-labelledby="nom-factors-heading">
+            <div>
+              <p class="nom-section-kicker">Lo que contempla la norma</p>
+              <h2 id="nom-factors-heading">Factores de riesgo psicosocial</h2>
+              <p>La identificación y el análisis consideran, entre otros, aspectos relacionados con:</p>
+            </div>
+            <ul>{nom035Content.factors.map((factor) => <li>{factor}</li>)}</ul>
+          </section>
+          <section class="nom-editorial-section" aria-labelledby="nom-benefits-heading">
+            <h2 id="nom-benefits-heading">¿Por qué atenderlos?</h2>
+            <p>Una gestión preventiva puede ayudar a que la organización:</p>
+            <ul class="nom-benefits">{nom035Content.benefits.map((benefit) => <li>{benefit}</li>)}</ul>
+            <p>Estos son beneficios potenciales; no constituyen resultados garantizados ni sustituyen las obligaciones del centro de trabajo.</p>
+          </section>
+          <section class="nom-editorial-section nom-scope" aria-labelledby="nom-scope-heading">
+            <p class="nom-section-kicker">Obligaciones por tamaño del centro</p>
+            <h2 id="nom-scope-heading">¿Qué disposiciones aplican?</h2>
+            <p>La NOM distingue tres grupos. Esta síntesis no reemplaza la lectura del texto normativo ni una revisión jurídica del caso concreto.</p>
           <dl class="business-service-requirements">
-            <div>
-              <dt>Hasta 15 personas</dt>
-              <dd>Aplican obligaciones de prevención, como contar con una política por escrito y difundir información sobre los riesgos.</dd>
-            </div>
-            <div>
-              <dt>De 16 a 50 personas</dt>
-              <dd>También se deben identificar y analizar los factores de riesgo psicosocial.</dd>
-            </div>
-            <div>
-              <dt>Más de 50 personas</dt>
-              <dd>Además, se debe evaluar el entorno organizacional.</dd>
-            </div>
+            {nom035Content.workerGroups.map((group) => <div><dt>{group.heading}</dt><dd>{group.detail}</dd></div>)}
           </dl>
-          <p><a class="text-link business-service-source" href={officialNom}>Leer la NOM-035-STPS-2018 en el Diario Oficial de la Federación</a></p>
-          <h3>Alcance de la consultoría</h3>
-          <p>La consultoría puede ayudarte a revisar las disposiciones aplicables y organizar acciones de prevención. Consulta con MAUVA el alcance de la orientación. El cumplimiento de las obligaciones corresponde al centro de trabajo.</p>
+          </section>
+          <section class="nom-editorial-section nom-process" aria-labelledby="nom-process-heading">
+            <p class="nom-section-kicker">Acompañamiento MAUVA</p>
+            <h2 id="nom-process-heading">Un proceso que parte de las necesidades de tu organización</h2>
+            <p>Un recorrido de orientación, evaluación, prevención y seguimiento para apoyar a tu organización en la atención de la NOM-035.</p>
+            <ol>{nom035Content.process.map((step) => <li><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+          </section>
+          <section class="nom-editorial-section nom-faq" aria-labelledby="nom-faq-heading">
+            <h2 id="nom-faq-heading">Preguntas frecuentes</h2>
+            {nom035Content.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+          </section>
+          <aside class="nom-contact-strip" aria-label="Consulta sobre NOM-035">
+            <div><h2>Conversemos sobre tu centro de trabajo</h2><p>Cuéntanos qué necesita tu equipo y conversemos sobre cómo acompañarte.</p></div>
+            <button class="button button-small js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title}>Solicitar información</button>
+          </aside>
+          <footer class="nom-sources" aria-labelledby="nom-sources-heading">
+            <h2 id="nom-sources-heading">Fuentes oficiales</h2>
+            <ul>
+              <li><a class="text-link business-service-source" href={officialNom}>NOM-035-STPS-2018, texto publicado en el Diario Oficial</a></li>
+              <li><a class="text-link business-service-source" href="https://www.gob.mx/stps/nom035/articulos/obligaciones-de-los-patrones">STPS: obligaciones de los patrones</a></li>
+            </ul>
+            <p>Contenido informativo. Para confirmar obligaciones, verifica la versión oficial aplicable y consulta asesoría profesional pertinente.</p>
+          </footer>
         </>
       ) : (
         <>
           <h2 id="business-service-content-heading">Bienestar y desarrollo en el trabajo</h2>
-          <p>La propuesta se dirige a organizaciones interesadas en el bienestar emocional y la convivencia de sus equipos.</p>
-          <h3>Temas de referencia</h3>
+          <p>Los talleres de MAUVA fortalecen el bienestar emocional y la convivencia de los equipos.</p>
+          <h3>Temas de los talleres</h3>
           <ul class="business-service-workshop-topics">
             <li>Gestión del estrés en el trabajo</li>
             <li>Competencias interpersonales en el trabajo</li>
           </ul>
-          <p>El temario, la duración, la modalidad y el alcance están pendientes de definición con MAUVA.</p>
+          <p>Los talleres abordan la gestión del estrés y el desarrollo de competencias interpersonales en el trabajo.</p>
         </>
       )}
     </section>
 
     <aside class="business-service-contact" data-motion="reveal" id="contacto" aria-labelledby="business-service-contact-heading">
       <h2 id="business-service-contact-heading">Consulta para tu organización</h2>
-      <p>El contacto para organizaciones está pendiente de habilitación.</p>
-      <button class="button button-small button-outline js-open-contact" type="button" data-service={service.title}>Ver maqueta de solicitud</button>
+        <p>Conoce nuestras condiciones de contacto y elige cómo conversar con MAUVA.</p>
+      <button class="button button-small button-outline js-open-contact" type="button" data-service={service.slug.split('/')[1]} data-service-title={service.title}>Solicitar información</button>
     </aside>
   </div>
 
@@ -83,7 +125,7 @@ const officialNom = 'https://dof.gob.mx/normasOficiales/7415/stps2a11_C/stps2a11
     <div class="container">
       <h2 id="business-service-related-heading">También para empresas</h2>
       {relatedServices.map((related) => (
-        <a class="business-service-related-link" href={`/servicios/${related.slug}/`}>{related.title} <span aria-hidden="true">→</span></a>
+        <a class="business-service-related-link" href={`/servicios/${related.slug}/`}>{related.title} <ArrowIcon /></a>
       ))}
     </div>
   </section>

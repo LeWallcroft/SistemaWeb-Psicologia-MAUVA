@@ -1,0 +1,20 @@
+---
+type SymbolName = 'mission' | 'vision' | 'empathy' | 'respect' | 'passion' | 'innovation';
+interface Props { name: SymbolName; }
+const { name } = Astro.props;
+---
+
+<svg class={`about-symbol about-symbol--${name}`} viewBox="0 0 64 64" fill="none" aria-hidden="true" focusable="false">
+  {name === 'mission' && <><path d="M11 44c8-1 13-6 17-15l5-11 5 13c3 7 8 11 15 13" /><path d="M18 50h28M27 14h10" /><circle cx="33" cy="31" r="3" /></>}
+  {name === 'vision' && <><path d="M7 32s9-15 25-15 25 15 25 15-9 15-25 15S7 32 7 32Z" /><circle cx="32" cy="32" r="7" /><path d="m29 32 2 2 4-5" /></>}
+  {name === 'empathy' && <><path d="M32 52S11 40 11 25c0-7 5-12 12-12 4 0 7 2 9 6 2-4 5-6 9-6 7 0 12 5 12 12 0 15-21 27-21 27Z" /><path d="M20 32h7l4-7 5 14 4-7h5" /></>}
+  {name === 'respect' && <><path d="M32 9 50 16v14c0 12-7 20-18 25-11-5-18-13-18-25V16l18-7Z" /><path d="m23 31 6 6 12-13" /></>}
+  {name === 'passion' && <><path d="M32 53s-18-10-18-25c0-8 5-13 12-13 4 0 6 3 6 7 0-4 2-7 6-7 7 0 12 5 12 13 0 15-18 25-18 25Z" /><path d="m32 20-5 12h7l-3 11 8-15h-7l3-8" /></>}
+  {name === 'innovation' && <><path d="M22 39c-4-3-7-8-7-14a17 17 0 1 1 34 0c0 6-3 11-7 14-3 2-4 4-4 7H26c0-3-1-5-4-7Z" /><path d="M26 51h12M28 57h8M32 2v5M8 25h5M51 25h5M14 8l4 4M46 12l4-4" /><path d="M27 31h10" /></>}
+</svg>
+
+<style>
+  .about-symbol { display: block; width: 3rem; height: 3rem; color: var(--color-brand); stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .about-symbol--mission, .about-symbol--passion { color: var(--color-forest); }
+  .about-symbol--respect, .about-symbol--innovation { color: var(--color-moss); }
+</style>

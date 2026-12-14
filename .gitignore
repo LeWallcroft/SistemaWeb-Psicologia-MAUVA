@@ -1,13 +1,31 @@
 node_modules/
 apps/web/dist/
+apps/api/dist/
+apps/api/node_modules/
+.secrets/
 apps/web/.astro/
 playwright-report/
 test-results/
 coverage/
-artifacts/lighthouse-*.json
-artifacts/sites-demo-work/
+artifacts/
+docs/info/
+docs/design-references/descargas/*
+tests/*.pdf
+tests/*chatgpt.site*.html
 .env
 .env.*
 !.env.example
+!**/.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
 Stylo-skills/
 
+
+__pycache__/
+*.pyc
+
+# Ciphertexts and rotation candidates stay under administrative custody.
+*.cred
+*.cred.next
+infra/Claves.txt

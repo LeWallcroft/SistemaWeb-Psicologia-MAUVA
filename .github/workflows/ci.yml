@@ -1,0 +1,98 @@
+name: MAUVA CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Quality and security gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout reviewed source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install API dependencies
+        run: npm --prefix apps/api ci
+
+      - name: Typecheck and build Astro
+        run: npm run build
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: API build and tests
+        run: npm run check:api && npm run test:api
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: Playwright and axe
+        run: npm run test:e2e
+
+      - name: Audit root dependencies
+        run: npm audit --audit-level=high
+
+      - name: Audit API dependencies
+        run: npm --prefix apps/api audit --audit-level=high
+
+      - name: Validate local Compose configuration
+        run: docker compose --project-name mauva-ci config --quiet
+
+      - name: Validate immutable release Compose configuration
+        env:
+          MAUVA_WEB_IMAGE: ghcr.io/lewallcroft/mauva-web@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          MAUVA_API_IMAGE: ghcr.io/lewallcroft/mauva-api@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+        run: docker compose --project-name mauva-ci -f compose.yaml -f compose.release.yaml config --quiet
+
+      - name: Scan Git history for secrets
+        run: bash scripts/ci/scan-git-secrets.sh
+
+      - name: Build production images locally
+        run: |
+          docker build --pull --tag mauva-web:ci --file apps/web/Dockerfile .
+          docker build --pull --tag mauva-api:ci --file apps/api/Dockerfile .
+
+      - name: Scan production images
+        run: |
+          bash scripts/ci/scan-image.sh mauva-web:ci
+          bash scripts/ci/scan-image.sh mauva-api:ci
+
+      - name: Exercise deployment guard scripts with synthetic mocks
+        run: bash tests/deploy-workflow-smoke.sh
+      - name: Validate staging configuration and secret bootstrap syntax
+        env:
+          MAUVA_WEB_IMAGE: ghcr.io/lewallcroft/mauva-web@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          MAUVA_API_IMAGE: ghcr.io/lewallcroft/mauva-api@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+        run: |
+          docker compose -f compose.staging.yaml config --quiet
+          python3 -m py_compile infra/secrets/systemd_secrets.py infra/secrets/install.py infra/secrets/seal.py
+          bash -n scripts/deploy/promote-staging.sh
+      - name: Synthetic runtime secrets and manual promotion tests
+        run: |
+          docker build --tag mauva-systemd-secrets-test --file infra/secrets/Dockerfile.test .
+          docker run --rm --network none --tmpfs /run --mount type=bind,source="$PWD",target=/work,readonly -w /work mauva-systemd-secrets-test python3 -I tests/test_secret_bootstrap.py
+          docker run --rm --network none --tmpfs /run --mount type=bind,source="$PWD",target=/work,readonly -w /work mauva-systemd-secrets-test python3 -I tests/test_systemd_install.py
+          docker run --rm --network none --mount type=bind,source="$PWD",target=/work,readonly -w /work python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 python3 -I tests/test_staging_promotion.py

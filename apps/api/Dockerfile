@@ -13,7 +13,9 @@ ENV NODE_ENV=production CONTACT_MODE=disabled HOST=0.0.0.0 PORT=3000
 WORKDIR /app
 COPY apps/api/package.json ./package.json
 COPY apps/api/package-lock.json ./package-lock.json
-RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+RUN npm ci --omit=dev --ignore-scripts \
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build --chown=node:node /workspace/apps/api/dist ./dist
 USER node
 EXPOSE 3000

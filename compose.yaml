@@ -11,7 +11,7 @@ services:
         condition: service_healthy
     networks:
       mauva_private:
-        ipv4_address: 172.30.42.10
+        ipv4_address: ${MAUVA_WEB_PRIVATE_IP:-172.30.42.10}
       mauva_frontdoor:
     read_only: true
     tmpfs:
@@ -71,12 +71,9 @@ services:
 
 networks:
   mauva_private:
-    name: mauva_private
     internal: true
     ipam:
       config:
-        - subnet: 172.30.42.0/24
+        - subnet: ${MAUVA_PRIVATE_SUBNET:-172.30.42.0/24}
   mauva_egress:
-    name: mauva_egress
   mauva_frontdoor:
-    name: mauva_frontdoor

@@ -14,7 +14,13 @@ docs/design-references/descargas
 **/*.env
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 .secrets
 **/.secrets
 !**/.env.example
 *.pdf
+
+**/*.cred
+**/*.cred.next
+infra/Claves.txt

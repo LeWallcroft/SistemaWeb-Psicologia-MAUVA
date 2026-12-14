@@ -1,0 +1,87 @@
+name: MAUVA release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mauva-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  quality:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish immutable images to GHCR
+    needs: quality
+    if: >-
+      github.event_name != 'pull_request' &&
+      vars.MAUVA_PUBLISH_IMAGES_ENABLED == 'true' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    environment: image-publication
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      web_digest: ${{ steps.digests.outputs.web_digest }}
+      api_digest: ${{ steps.digests.outputs.api_digest }}
+    steps:
+      - name: Checkout exact release source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
+
+      - name: Build images locally for a second release gate
+        run: |
+          docker buildx build --load --pull --platform linux/amd64 --tag mauva-web:release --file apps/web/Dockerfile .
+          docker buildx build --load --pull --platform linux/amd64 --tag mauva-api:release --file apps/api/Dockerfile .
+
+      - name: Scan candidate images before registry authentication
+        run: |
+          bash scripts/ci/scan-image.sh mauva-web:release
+          bash scripts/ci/scan-image.sh mauva-api:release
+
+      - name: Authenticate to GHCR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Tag and publish by full commit SHA
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker tag mauva-web:release "ghcr.io/lewallcroft/mauva-web:$IMAGE_TAG"
+          docker tag mauva-api:release "ghcr.io/lewallcroft/mauva-api:$IMAGE_TAG"
+          docker push "ghcr.io/lewallcroft/mauva-web:$IMAGE_TAG"
+          docker push "ghcr.io/lewallcroft/mauva-api:$IMAGE_TAG"
+
+      - name: Capture registry digests
+        id: digests
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          web="$(docker image inspect --format '{{index .RepoDigests 0}}' "ghcr.io/lewallcroft/mauva-web:$IMAGE_TAG")"
+          api="$(docker image inspect --format '{{index .RepoDigests 0}}' "ghcr.io/lewallcroft/mauva-api:$IMAGE_TAG")"
+          [[ "$web" =~ @sha256:[0-9a-f]{64}$ && "$api" =~ @sha256:[0-9a-f]{64}$ ]]
+          echo "web_digest=${web##*@}" >> "$GITHUB_OUTPUT"
+          echo "api_digest=${api##*@}" >> "$GITHUB_OUTPUT"
+
+      - name: Record immutable references for manual promotion
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          WEB_DIGEST: ${{ steps.digests.outputs.web_digest }}
+          API_DIGEST: ${{ steps.digests.outputs.api_digest }}
+        run: |
+          printf 'Source: `%s`\n\nWeb: `ghcr.io/lewallcroft/mauva-web@%s`\n\nAPI: `ghcr.io/lewallcroft/mauva-api@%s`\n' "$RELEASE_SHA" "$WEB_DIGEST" "$API_DIGEST" >> "$GITHUB_STEP_SUMMARY"

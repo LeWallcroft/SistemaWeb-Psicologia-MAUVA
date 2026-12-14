@@ -21,3 +21,11 @@ tests/*chatgpt.site*.html
 .wrangler/
 Stylo-skills/
 
+
+__pycache__/
+*.pyc
+
+# Ciphertexts and rotation candidates stay under administrative custody.
+*.cred
+*.cred.next
+infra/Claves.txt

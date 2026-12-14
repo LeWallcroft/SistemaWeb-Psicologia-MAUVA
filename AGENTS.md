@@ -8,3 +8,4 @@
 - Preservar `Stylo-skills/`; no incorporarlo al repositorio sin licencia verificable. No copiar logos, textos, imágenes, fuentes o componentes de esas referencias.
 - Mantener WCAG 2.2 AA como objetivo; probar con teclado y herramientas automáticas, documentando límites.
 - No publicar, conectar o empujar al remoto sin autorización. No implementar panel, CRM o agenda como continuación automática.
+- Para futuros cambios de infraestructura, mantener CI sin secretos por defecto; desplegar solo con environments protegidos, permisos por job mínimos, acciones de terceros pinneadas por SHA y plan explícito de rollback. Separar credenciales de publicación/despliegue de secretos runtime; no incluir credenciales en build. Este estándar local no autoriza operaciones remotas.

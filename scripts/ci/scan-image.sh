@@ -19,7 +19,7 @@ scan_dir="$(docker_path "$tmp_dir")"
 if command -v cygpath >/dev/null 2>&1; then export MSYS_NO_PATHCONV=1; fi
 
 docker save --output "$archive_path" "$image"
-docker run --rm \
+docker run --rm --user "$(id -u):$(id -g)" \
   --mount "type=bind,source=$scan_dir,target=/scan" \
   "$TRIVY_IMAGE" --cache-dir /scan/cache image \
   --input=/scan/image.tar \
@@ -29,7 +29,7 @@ docker run --rm \
   --quiet
 
 if [[ -n "$report_dir" ]]; then
-  docker run --rm \
+  docker run --rm --user "$(id -u):$(id -g)" \
     --mount "type=bind,source=$scan_dir,target=/scan" \
     "$TRIVY_IMAGE" --cache-dir /scan/cache image \
     --input=/scan/image.tar \
@@ -39,7 +39,7 @@ if [[ -n "$report_dir" ]]; then
   cp "$tmp_dir/sbom.cdx.json" "$report_dir/$image_file-trivy.sbom.cdx.json"
 fi
 
-docker run --rm \
+docker run --rm --user "$(id -u):$(id -g)" \
   --mount "type=bind,source=$scan_dir,target=/scan" \
   "$TRIVY_IMAGE" --cache-dir /scan/cache version --format json > "$tmp_dir/version.json"
 

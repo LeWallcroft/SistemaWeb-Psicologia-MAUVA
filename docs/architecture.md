@@ -41,3 +41,16 @@ Astro es la dependencia de producción del frontend. Wrangler permite probar Wor
 - Rate limit Fastify (5/min/IP) y deduplicación en memoria son por proceso/replica. Resend `Idempotency-Key` tiene una ventana documentada de 24 h, pero no sustituye almacenamiento duradero ni integración CRM.
 - No hay CRM, persistencia, PostgreSQL, agenda, autenticación ni puerto API expuesto. PSYWEB-23 continúa pendiente por la alta CRM y aprobaciones de tratamiento; PSYWEB-3 también sigue pendiente.
 - Ver [ADR 0005](adr/0005-contacto-vps-fastify.md), [procedimiento de auditoría de solo lectura](ops/vps-audit-readonly.md) y [validación MVP 1.8](testing/MVP-18.md).
+
+## CI/CD propuesto — MVP 2.2
+
+- `.github/workflows/ci.yml` define controles sin secrets; `.github/workflows/release.yml` solo puede publicar/desplegar con gates explícitos después de CI. Workflows preparados localmente, sin GitHub run ni settings remotos.
+- `compose.release.yaml` referencia imágenes inmutables GHCR por digest en dos proyectos Compose. Staging y producción requieren config, redes, usuario y credenciales separadas. CI/build no recibe secrets Resend/Turnstile; runtime conserva ADR 0006.
+- SSH con host verificado y comando limitado, runner GitHub-managed; egress, forced command, privilegios y rollback requieren validar tras autorizar auditoría VPS. No acceder ni alterar NodeProx/Caddy.
+- Referencias: [ADR 0007](adr/0007-ci-cd-github-actions-vps.md), [seguridad CI/CD](security/CI-CD-SECURITY.md), [setup GitHub](ops/github-actions-setup.md) y [bootstrap VPS](ops/vps-deploy-bootstrap.md).
+
+## Propuesta posterior a auditoría — staging VPS (MVP 2.5)
+
+La auditoría restringida ya se completó; los datos internos del host se excluyen del repositorio. Caddy está en contenedor, por lo que el upstream de loopback/18080 no aplica a su contenedor. Diseño a evaluar: Caddy↔Nginx mediante red proxy externa dedicada; Nginx↔Fastify mediante red privada; Fastify con una red egress aparte; API sin puerto host publicado. Una conexión duradera requiere actualización coordinada de la fuente Compose de Caddy y de MAUVA, con aprobación/ventana/rollback por el impacto posible en NodeProx. Compose actual no se ha cambiado.
+
+En la prueba Docker local aislada, las imágenes existentes pasaron healthchecks y solicitudes sintéticas bajo los límites candidatos documentados en [MVP 2.5](testing/MVP-25-infrastructure-consolidation.md). Esa evidencia no acredita límites máximos ni coexistencia en el VPS. TLS del staging aún requiere diagnóstico de DNS/proxy/edge/origen/Access. Sin TPM2 confirmado, no se ha aceptado mecanismo de Secret Zero; ADR 0006/0007 siguen propuestos. Contacto permanece disabled y staging noindex/protegido.

@@ -9,9 +9,14 @@
 
 El cliente confirmó que la web pública MAUVA se alojará en el VPS actual donde funciona NodeProx, bajo dominio propio e independiente. No autorizó tocar ni inspeccionar remotamente NodeProx. La salida de Astro debe seguir estática y el formulario mantiene el contrato `POST /api/consultas-empresariales`. El envío real permanece deshabilitado hasta aprobación legal/privacidad y configuración externa.
 
+### Aclaración posterior de staging (2026-12-11)
+
+El cliente decidió que, temporalmente y mientras no adquiera el dominio definitivo, MAUVA puede residir bajo un subdominio de `nodeprox.org` en el mismo VPS. El candidato `mauva.nodeprox.org` está pendiente de confirmar. La decisión anterior de dominio independiente permanece como objetivo para el dominio final; la excepción temporal no convierte MAUVA en un módulo ni permite compartir activos operativos con NodeProx. No hay autorización para DNS, Caddy, acceso al VPS ni despliegue. Staging conserva `noindex` y `CONTACT_MODE=disabled`; el acceso público debe evaluarse por separado.
+
 ## Decisiones confirmadas por cliente
 
 - VPS compartido como capacidad de infraestructura, dominio MAUVA independiente.
+- Uso temporal de un subdominio de `nodeprox.org` para staging, a la espera de confirmar el FQDN exacto; el hostname final propio continúa siendo el objetivo de producción.
 - NodeProx y MAUVA aislados en código, API, datos, credenciales, variables, volúmenes, usuarios y ciclos de despliegue.
 - El VPS, Docker Engine y proxy inverso existentes pueden compartirse después de una auditoría de solo lectura.
 
@@ -53,3 +58,18 @@ Hay prototipo local para evaluar el contrato y despliegue contenedorizado indepe
 - [Resend Idempotency Keys](https://resend.com/docs/dashboard/emails/idempotency-keys)
 - [Caddy reverse_proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy)
 - [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
+
+## Addendum MVP 2.5 — topología proxy revisada (2026-12-13)
+
+Una ejecución exitosa del auditor restringido confirmó Caddy dentro de un contenedor. Esto invalida el supuesto operativo de que Caddy alcanza el loopback host publicado para MAUVA. Se reemplaza como **propuesta, no decisión aplicada** por una red externa dedicada compartida únicamente entre Caddy y Nginx MAUVA; Nginx y Fastify se comunican por red privada, Fastify se une además a una red de egress dedicada y no publica puerto en host. Solo tras aprobar y probar la red proxy se quitaría el port mapping web de `127.0.0.1:18080` del Compose de staging. No modificar el Compose durante este addendum.
+
+La conexión durable requiere declarar la red externa también en la fuente Compose de Caddy; conectarla manualmente no sobrevive su recreación. Como esto puede recrear el proxy existente, requiere autorización, revisión de todos los upstreams de NodeProx, ventana de mantenimiento, validación y rollback independiente. Caddy no se une a redes privadas/API MAUVA ni Fastify.
+
+La auditoría y los detalles del host no se reproducen en el ADR. El diagnóstico TLS del staging sigue inconcluso; TLS no debe omitirse. No hubo configuración del VPS, publicación, deploy, credenciales reales ni activación de contacto. La propuesta de staging y sus gates están en [`MVP-25-infrastructure-consolidation.md`](../testing/MVP-25-infrastructure-consolidation.md); el estado del ADR sigue pendiente de aprobación administrativa.
+
+
+## MVP 2.6 — base local autorizada (2026-12-13)
+
+Cliente autoriza implementar localmente proxy dedicado, privada web/API, egreso API, límites 128/384 MiB y 0.25/0.50 CPU, CI/GHCR controlado y promoción manual por digest; Bitwarden Cloud con bootstrap manual por entorno. Implementados compose.staging.yaml standalone, overlay opcional _FILE, CLI bootstrap sin token persistente, Caddy candidato y helper de promoción con rollback. Se conserva desarrollo. CONTACT_MODE=disabled literal; sin secrets para primer staging. La adopción local no aprueba operaciones remotas ni persistencia Secret Zero; ADR 0006 continúa pendiente para activación administrativa.
+
+Corrección al MVP2.5: Caddy en contenedor podría usar network_mode=host; comprobar modo antes de descartar loopback. Red bridge dedicada requiere persistencia en fuente Compose existente, ventana/rollback. Guía: [staging-implementation.md](../ops/staging-implementation.md). Evidencia: [MVP-26-infrastructure.md](../testing/MVP-26-infrastructure.md). Sin stage/commit/push/VPS; PSYWEB-23/3 abiertos.

@@ -65,3 +65,12 @@ Antes de publicar, revisar el diseño con la cliente, confirmar el número de Wh
 La decisión confirmada de alojamiento en el VPS NodeProx con dominio independiente y el diseño técnico candidato de contacto están documentados en [arquitectura](docs/architecture.md), [ADR 0005](docs/adr/0005-contacto-vps-fastify.md) y [runbook de auditoría](docs/ops/vps-audit-readonly.md). No se ha accedido al VPS ni se ha desplegado.
 
 La estabilización previa a la auditoría VPS (MVP 1.9), el análisis de dependencias y la validación local de Compose están en [`docs/testing/MVP-19.md`](docs/testing/MVP-19.md). Las auditorías npm actuales reportan 0 vulnerabilidades; recepción real sigue deshabilitada.
+
+## CI/CD y futura operación en VPS
+
+Los workflows locales todavía no están activados en GitHub. No publican sin variables explícitas ni conectan al VPS en el estado actual. Arquitectura, settings requeridos y runbooks: [`docs/security/CI-CD-SECURITY.md`](docs/security/CI-CD-SECURITY.md), [`docs/ops/github-actions-setup.md`](docs/ops/github-actions-setup.md), [`docs/ops/vps-deploy-bootstrap.md`](docs/ops/vps-deploy-bootstrap.md) y [ADR 0007](docs/adr/0007-ci-cd-github-actions-vps.md).
+
+
+## Credenciales runtime — decisión definitiva
+
+Usar systemd-creds --with-key=host y LoadCredentialEncrypted; Bitwarden/bws y GitHub Secrets no son dependencias de ejecución. Instalador administrativo único y comprobaciones: [docs/ops/systemd-credentials.md](docs/ops/systemd-credentials.md). CONTACT_MODE=disabled. Instalación real y reboot pendientes de comprobación administrativa; no se ejecutaron desde Codex.

@@ -1,9 +1,11 @@
 ---
+import { legalContact } from '../content/legal';
+import { whatsappHref } from '../lib/contact-links';
 const localMock = import.meta.env.PUBLIC_CONTACT_MODE === 'mock';
-const privacyUrl = import.meta.env.PUBLIC_CONTACT_PRIVACY_URL;
-const termsUrl = import.meta.env.PUBLIC_CONTACT_TERMS_URL;
+const privacyUrl = '/privacidad/';
+const termsUrl = '/terminos/';
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-const liveEnabled = import.meta.env.PUBLIC_CONTACT_MODE === 'live' && Boolean(privacyUrl && termsUrl && turnstileSiteKey);
+const liveEnabled = import.meta.env.PUBLIC_CONTACT_MODE === 'live' && legalContact.collectionApproved && Boolean(privacyUrl && termsUrl && turnstileSiteKey);
 const enabled = localMock || liveEnabled;
 ---
 
@@ -21,13 +23,18 @@ const enabled = localMock || liveEnabled;
     ) : liveEnabled ? (
       <p class="dialog-warning">Comparte únicamente información sobre tu organización. No incluyas datos de salud ni de otras personas.</p>
     ) : (
-      <p class="dialog-warning">El formulario está preparado; la recepción permanece pausada hasta aprobar el aviso de privacidad y completar la configuración del servicio.</p>
+      <p class="dialog-warning">Completa los datos para revisar tu solicitud. Esta revisión se realiza en tu dispositivo y no envía información.</p>
     )}
 
-    <form class="business-contact-form" data-contact-mode={localMock ? 'mock' : liveEnabled ? 'live' : 'disabled'} novalidate>
+    <div class="form-legal-links" aria-label="Información legal del contacto">
+      <a href={termsUrl} data-legal-link="terminos">Términos y condiciones</a>
+      <a href={privacyUrl} data-legal-link="privacidad">Política de privacidad</a>
+    </div>
+    <form aria-label="Solicitud de información empresarial" class="business-contact-form" data-contact-mode={localMock ? 'mock' : liveEnabled ? 'live' : 'disabled'} novalidate>
       <input type="hidden" name="service" />
       <div class="form-trap" aria-hidden="true"><label>Deja este campo vacío<input name="website" tabindex="-1" autocomplete="off" /></label></div>
-      <fieldset disabled={!enabled}>
+      <fieldset>
+        <legend class="sr-only">Datos de tu solicitud empresarial</legend>
         <label>Nombre completo<input name="name" required minlength="2" maxlength="100" autocomplete="name" /></label>
         <label>Empresa o institución<input name="company" required minlength="2" maxlength="120" autocomplete="organization" /></label>
         <label>Correo electrónico<input name="email" type="email" required maxlength="254" autocomplete="email" /></label>
@@ -40,14 +47,14 @@ const enabled = localMock || liveEnabled;
           {localMock ? (
             <span>Confirmo que usaré datos sintéticos solo para esta prueba local.</span>
           ) : (
-            <span>He leído y acepto los <a href={termsUrl} target="_blank" rel="noopener noreferrer">Términos y Condiciones</a> y la <a href={privacyUrl} target="_blank" rel="noopener noreferrer">Política de privacidad</a>.</span>
+            <span>He leído la Política de privacidad y autorizo el uso de mis datos para responder esta solicitud. Acepto los Términos y condiciones.</span>
           )}
         </label>
-        <button class="button" type="submit">Enviar solicitud</button>
+        <button class="button" type="submit">{enabled ? 'Enviar solicitud' : 'Revisar solicitud'}</button>
       </fieldset>
       <p class="form-status" role="status" aria-live="polite" tabindex="-1"></p>
     </form>
-    {!enabled && <p class="dialog-contact">Puedes cerrar esta ventana. El contacto empresarial se habilitará cuando MAUVA apruebe los requisitos de privacidad y operación.</p>}
+    {!enabled && <p class="dialog-contact"><a href={whatsappHref('general')}>Hablemos por WhatsApp</a></p>}
   </div>
 </dialog>
 
@@ -79,6 +86,11 @@ const enabled = localMock || liveEnabled;
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity() || !formStatus) return;
+    if (form.dataset.contactMode === 'disabled') {
+      formStatus.textContent = 'Revisión completada. Tu solicitud no se ha enviado. Puedes seguir editándola o contactarnos por WhatsApp.';
+      formStatus.focus();
+      return;
+    }
     const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     const values = new FormData(form);
     const turnstile = values.get('cf-turnstile-response');
@@ -119,7 +131,7 @@ const enabled = localMock || liveEnabled;
         activeSubmissionId = null;
         activeFingerprint = null;
       } else if (result.status === 202 && data.mode === 'provider-accepted') {
-        formStatus.textContent = 'El proveedor aceptó la solicitud. Esto no confirma que ya haya llegado al correo.';
+        formStatus.textContent = 'Tu solicitud fue aceptada para envío. La entrega y la respuesta aún no están confirmadas.';
         form.reset();
         activeSubmissionId = null;
         activeFingerprint = null;

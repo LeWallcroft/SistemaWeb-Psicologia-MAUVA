@@ -106,8 +106,8 @@ export const siteContent = {
   },
   faqs: [
     { question: '¿Las pláticas para escuelas tienen costo?', answer: 'Las pláticas escolares descritas en esta web son gratuitas y presenciales. Podemos conversar sobre un tema y una fecha, sujetos a coordinación.' },
-    { question: '¿Cómo solicito información sobre un servicio empresarial?', answer: 'El formulario de contacto empresarial está en preparación y aún no recibe información.' },
-    { question: '¿Puedo compartir información personal o de salud en esta web?', answer: 'No. Esta web no cuenta con formularios activos. No compartas información personal ni detalles de salud por este sitio.' },
+    { question: '¿Cómo solicito información sobre un servicio empresarial?', answer: 'Elige el servicio empresarial y abre «Solicitar información» para conocer las opciones de contacto. También puedes iniciar una conversación por WhatsApp.' },
+    { question: '¿Puedo compartir información personal o de salud en esta web?', answer: 'Comparte únicamente tus datos de contacto y una necesidad general de tu organización cuando el canal esté disponible. No incluyas diagnósticos, datos de menores ni información de salud o de otras personas.' },
   ],
   contact: {
     title: 'Conversemos sobre el siguiente paso',

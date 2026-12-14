@@ -91,3 +91,10 @@ La validación responsiva incluye 320 px; el overflow de cabecera reportado ante
 La página de Consultoría NOM-035 amplía el detalle existente con secciones editoriales de finalidad, factores, beneficios potenciales, alcance por tamaño de centro, proceso propuesto, FAQ y referencias oficiales. La foto, las listas y preguntas no convierten la página en una secuencia de tarjetas. Toda la información conserva violeta/lila/dorado, HTML semántico, animación de imagen reducida con `prefers-reduced-motion` y lectura sin JavaScript.
 
 Pláticas gratuitas para escuelas tiene una ruta de detalle propia y separada del catálogo de talleres empresariales. Usa fotografía escolar Pexels exclusiva, con derivados WebP responsivos, una cuadrícula editorial de temas y una llamada contextual de WhatsApp. El público, duración, modalidad y gratuidad describen solo las sesiones escolares; el enlace abre WhatsApp con un mensaje precargado, no envía nada automáticamente y el canal sigue pendiente de confirmación comercial. Ver [`docs/testing/MVP-17.md`](docs/testing/MVP-17.md) y [`docs/design-references/descargas/README.md`](docs/design-references/descargas/README.md).
+
+
+## MVP 2.7 — lectura legal y contacto
+
+Los documentos legales se centralizan en content/legal.ts con responsable/domicilio/WhatsApp ARCO y conservación90 días autorizados. LegalDocumentContent sirve páginas completas y modales; LegalDialogs usa dialog nativo, encabezado lila, lectura editorial e índice, foco al título y retorno al enlace, cierre con Escape/backdrop y regreso al formulario sin perder los datos. Enlaces reales /terminos/ y /privacidad/ funcionan sin JavaScript; Ctrl/Meta click conserva su comportamiento. IDs separados entre página y modal.
+
+Entrada420ms con tokens existentes, desplazamiento12px y escala0.99; sin animación para reduced-motion. No dependencias nuevas, mismo violeta/lila/dorado. Envío disabled conserva aviso de disponibilidad honesto; se retiraron textos públicos sobre aprobación del cliente. La aceptación de datos corporativos no autoriza activar correo.

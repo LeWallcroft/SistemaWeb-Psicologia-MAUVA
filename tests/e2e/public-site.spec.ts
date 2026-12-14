@@ -165,7 +165,7 @@ test('enterprise service details present the approved offer without pending-conf
   await expect(page.getByText('Más de 50 personas trabajadoras')).toBeVisible();
   await expect(page.getByRole('link', { name: /NOM-035-STPS-2018, texto publicado en el Diario Oficial/i }))
     .toHaveAttribute('href', 'https://sidof.segob.gob.mx/notas/docFuente/5541828');
-  await expect(page.getByText(/la recepción real sigue pausada/i)).toBeVisible();
+  await expect(page.getByText('Conoce nuestras condiciones de contacto y elige cómo conversar con MAUVA.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'WhatsApp' })).toHaveCount(0);
 
   await page.goto('/servicios/empresariales/talleres-desarrollo-equipos/');
@@ -175,7 +175,7 @@ test('enterprise service details present the approved offer without pending-conf
   await expect(page.getByRole('listitem').filter({ hasText: 'Competencias interpersonales en el trabajo' })).toBeVisible();
   await expect(page.getByText(/los talleres abordan la gestión del estrés y el desarrollo de competencias interpersonales en el trabajo/i)).toBeVisible();
   await expect(page.locator('body')).not.toContainText(/temario.*pendiente de definición|alcance por confirmar|confirmar con MAUVA|orientación comercial está en revisión/i);
-  await expect(page.getByText(/la recepción real sigue pausada/i)).toBeVisible();
+  await expect(page.getByText('Conoce nuestras condiciones de contacto y elige cómo conversar con MAUVA.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'WhatsApp' })).toHaveCount(0);
 });
 
